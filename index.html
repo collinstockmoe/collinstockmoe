@@ -594,19 +594,31 @@
     margin-top: -7px;
   }
 
+  .nav-row{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .nav-row .nav-toggle{ margin-top: 4px; }
+  body:not(.is-home) nav.sitenav > a,
+  .nav-group{ margin-bottom: 20px; }
+  nav.sitenav .nav-row a{ margin-bottom: 0; }
+  nav.sitenav .nav-sublist a{
+    font-size: 12.5px;
+    font-weight: var(--w-light);
+    margin-bottom: 8px;
+  }
+  nav.sitenav .nav-sublist a.current{ font-weight: var(--w-bold); }
+  .nav-sublist-label{
+    margin: 10px 0 6px 0;
+    font-size: 10.5px;
+    color: #a3a3a3;
+    text-transform: lowercase;
+  }
+  .nav-sublist-label:first-child{ margin-top: 0; }
+
   @media (min-width: 1081px){
-    body:not(.is-home) .headshot{
-      aspect-ratio: 264 / 190;
-      object-position: center 24%;
-      margin-bottom: 18px;
-    }
-    body:not(.is-home) nav.sitenav{
-      display: flex;
-      flex-wrap: wrap;
-      column-gap: 18px;
-    }
-    body:not(.is-home) nav.sitenav a{ margin-bottom: 6px; }
-    body:not(.is-home) nav.sitenav a.nav-feature{ flex: 0 0 100%; }
+    .side-projects{ display: none; }
   }
 
   .side-projects{
@@ -769,6 +781,14 @@
   }
   .timeline-item:hover .timeline-photo img,
   .timeline-item.passed .timeline-photo img{ filter: none; }
+  .timeline-category{
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--gray);
+    text-transform: lowercase;
+  }
   .timeline-text h3{
     font-size: 22px;
     line-height: 1.15;
@@ -813,7 +833,7 @@
     margin-bottom: 4px;
   }
   .meridian-sub{
-    margin: 0 0 28px 0;
+    margin: 0 0 20px 0;
     font-size: 13px;
     color: var(--gray);
     text-transform: lowercase;
@@ -857,6 +877,45 @@
   }
   .media-missing.video{ aspect-ratio: 16 / 9; }
 
+  .moodboard{
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 120px;
+    margin: 0 0 32px 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-family: var(--mono);
+    cursor: pointer;
+    transition: height .45s ease;
+  }
+  .moodboard[hidden]{ display: none; }
+  .moodboard img{
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: auto;
+    transform: translateY(-50%);
+  }
+  .moodboard span{
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 2px 10px 6px 10px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--black);
+    font-size: 11.5px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+  .moodboard:hover span{
+    background: var(--black);
+    color: var(--paper);
+  }
   .look-grid{
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1206,7 +1265,11 @@
       font-size: 18px;
       padding: 7px 0;
     }
-    body.menu-open .bio nav.sitenav a.nav-feature{ grid-column: 1 / -1; }
+    body.menu-open .bio nav.sitenav .nav-group-feature{ grid-column: 1 / -1; }
+    .sitenav .nav-toggle,
+    .sitenav .nav-sublist{ display: none !important; }
+    .nav-group,
+    body:not(.is-home) nav.sitenav > a{ margin-bottom: 0; }
     body.menu-open .side-projects{
       display: block;
       flex: 0 0 100%;
@@ -1297,6 +1360,8 @@
     .look-garment li{ font-size: 15px; line-height: 1.5; margin-bottom: 7px; }
     .resume-block .entry{ margin-bottom: 24px; }
     .meridian-sub{ font-size: 14px; }
+    .moodboard{ height: 96px; margin-bottom: 26px; }
+    .moodboard span{ font-size: 13px; }
     .meridian-synopsis,
     .meridian-section{ margin-bottom: 40px; }
     .look-card .look-pieces{ font-size: 13.5px; }
@@ -1309,6 +1374,7 @@
 
     .timeline-sort{ font-size: 13px; }
     .timeline-date{ font-size: 13.5px; }
+    .timeline-category{ font-size: 13.5px; }
     .timeline-text .project-work{ font-size: 14px; }
     .timeline-text p{ font-size: 15px; line-height: 1.55; }
     .timeline-open{ font-size: 15px; padding: 9px 18px 14px 18px; }
@@ -1385,7 +1451,7 @@
       id: 'saddles',
       title: 'Saddles',
       year: '2025',
-      category: 'Garments &amp; Construction',
+      category: 'Product Development',
       work: 'Full product development: concept, merchandising, grading, technical design',
       blurb: 'Technical design, grading, and marker-making for a patchwork canvas shacket, built as a complete Men\u2019s Big &amp; Tall (XL to 5XL) size run.',
       date: 'Fall 2025',
@@ -1400,7 +1466,7 @@
       id: 'dress-trousers',
       title: 'Dress Trousers',
       year: '2025',
-      category: 'Garments &amp; Construction',
+      category: 'Product Development',
       work: 'Patternmaking &amp; construction',
       blurb: 'A fully handmade pair of dress trousers, drafted over three fit iterations to refine rise, seat drape, and waist suppression.',
       date: 'Fall 2025',
@@ -1428,7 +1494,7 @@
       id: 'universal-design',
       title: 'Universal Design Trousers',
       year: '2025',
-      category: 'Garments &amp; Construction',
+      category: 'Product Development',
       work: 'Patternmaking',
       blurb: 'A trouser patterned around NC State\u2019s Principles of Universal Design, with an adjustable back belt tab built in for a more accommodating fit.',
       date: 'Spring 2025',
@@ -1476,10 +1542,11 @@
     youtube: 'https://www.youtube.com/watch?v=UUP4fFaHDKI',
     videoShape: '16 / 9',
     synopsis: [
-      '<em>Meridian</em> is built around a single idea: balance isn’t a compromise; it’s a line where two opposing forces meet and hold each other steady. Modern life is built for ease; everything moves faster, cleaner, more precise, until the process behind it disappears completely. But it’s the process, the balance, the imperfection, and the tension behind all of them that create the human experience. <em>Meridian</em> explores that tension, emphasizing the contrast and allowing the space between these forces to feel like comfort rather than discomfort. That tension shapes how the collection is constructed: masculine &amp; feminine, precision &amp; wear, rigid &amp; soft, military &amp; romance.',
-      'These six looks were created for NC State’s Threads senior runway show, where Fashion Product Development majors bring their experience and learning together in a tangible runway collection. My collection focused on ready-to-wear, and each garment was created to stand on its own as a wearable piece that fits within a broader theme. The design direction emphasizes material stories and silhouette, with a background in vintage and minimalism.'
+      'Meridian is built around contrast and the balance between opposing forces. Modern life is built for ease; everything moves faster, cleaner, more precise, until the process behind it disappears completely. But it’s the process, the balance, the imperfection, and the tension behind all of them that creates a human experience. Meridian explores the tension of competing ideas, emphasizing the contrast and allowing the space between these forces to feel like comfort rather than discomfort. That tension shapes how the collection is constructed: masculine &amp; feminine, precision &amp; wear, rigid &amp; soft, military &amp; romance.',
+      'These six looks were created for NC State’s Threads senior runway show, where Fashion Product Development majors culminate their experience and learning into a tangible runway collection. My collection focused on ready-to-wear, and each garment was created to stand on its own as a wearable piece that fit within a broader theme. The design direction emphasizes material stories and silhouette direction, with a background focused in vintage and minimalism.'
     ],
     award: 'Awarded Best in Show: Ready-to-Wear',
+    moodboard: 'Moodboard',
     models: ['Pierce Plante', 'Patrick Manrique', 'Damion Chapman', 'Tobyn Night', 'Penelope Allen', 'Lauren Moreton'],
     songs: [
       'Aldehydes &amp; Ketones \u2014 Ecco2k',
@@ -1490,36 +1557,35 @@
         id: 'look-1',
         title: 'Look 1',
         photo: 'Look 1',
-        pieces: '1950s waxed canvas deck jacket / pleated wool trousers',
+        pieces: 'Deck Jacket / Relaxed Trouser',
         gallery: [],
         garments: [
           {
-            name: 'Deck Jacket',
+            name: 'Deck Jacket in Waxed Duck Canvas',
             details: [
-              '10oz black 100% cotton duck canvas, hand-waxed throughout',
-              'Corduroy-lined collar and sleeve cuffs',
-              'Woolen flannel lining at front and back bodice',
-              'Horn button closures at front placket and collar',
+              '10oz 100% cotton duck canvas in black, hand-waxed throughout',
+              'Lined in woolen flannel at front and back bodice',
               'Slightly boxy through the chest, fitted at the shoulders and neckline, with a slight drop shoulder',
-              'Flat-felled seams throughout'
+              'Flat-felled seams throughout',
+              'Corduroy-lined collar and sleeve cuffs',
+              'Horn button closures at front placket and collar'
             ],
             pattern: [
               ['method', 'CAD drafted'],
               ['tools', 'Gerber AccuMark, CLO3D'],
-              ['base', 'Basic bodice block, adjusted for jacket ease'],
-              ['fit tests', '3D renders in CLO3D, based on measurements']
+              ['base', 'Basic bodice block, altered for jacket ease'],
+              ['fit tests', '3D renders in CLO3D']
             ],
-            process: 'Ease was extended along the chest and armholes until the jacket block was correct in virtual fittings. The placket extension, collar, sleeves, cuffs, and facings were all drafted in Gerber AccuMark.'
+            process: 'Ease was extended along the chest and armholes until the jacket block was correct in virtual fittings, based on measurements. The placket extension, collar, sleeves, cuffs, and facings were all drafted in Gerber AccuMark.'
           },
           {
-            name: 'Relaxed Wool Gabardine Trousers',
+            name: 'Relaxed Trouser in Wool Gabardine',
             details: [
-              '7oz black 100% wool gabardine',
-              'High-waisted, relaxed fit with a straight leg',
-              'Zipper fly',
-              'Patch back pockets',
+              '7oz 100% wool gabardine in black',
+              'Relaxed fit with a high waist and straight leg',
               'Denim waistband',
-              'Horn button closures'
+              'Patch back pockets',
+              'Zipper fly with horn button closures'
             ],
             pattern: [
               ['method', 'Flat pattern, CAD drafted'],
@@ -1535,18 +1601,17 @@
         id: 'look-2',
         title: 'Look 2',
         photo: 'Look 2',
-        pieces: 'Pinstripe dress shirt / 1930s flared work pants',
+        pieces: 'Dress Shirt / Flared Work Pant',
         gallery: [],
         garments: [
           {
-            name: 'Pinstripe Dress Shirt',
+            name: 'Dress Shirt in Pinstripe Cotton',
             details: [
-              'Inspired by 1970s Italian tailoring and military workwear',
-              'White and black 100% Italian cotton pinstripe',
+              '5.5oz 100% Italian cotton in white and black pinstripe',
               'Extended 3.5&quot; point collar',
-              'Front chest pockets inspired by OG-107 construction',
-              'Horn button closures',
-              'French placket across center front'
+              'French placket across center front',
+              'OG-107-style front chest pockets',
+              'Horn button closures'
             ],
             pattern: [
               ['method', 'CAD drafted'],
@@ -1557,15 +1622,14 @@
             process: 'The collar, collar stand, sleeves, and extension were drafted to form. Pinstripes were matched pattern-to-pattern during cutting.'
           },
           {
-            name: '1930s Flared Work Pants',
+            name: 'Flared Work Pant in Black Cone Denim',
             details: [
-              'Inspired by classic 1930s American heritage workwear, with a fit drawn from later westernwear',
-              '11.5oz black 100% cotton cone denim, 2x1, unsanforized',
+              '11.5oz 100% cotton cone denim in black, 2x1, unsanforized',
               'Slim top block, flared from the knee down',
+              'Split center-back waistband with double adjustable cinches running from back dart to side seam',
               'Side-slash front pockets',
               'Welted back pockets with flap and button closure',
-              'Split center-back waistband with double adjustable cinches running from back dart to side seam',
-              'Horn button-fly front closure'
+              'Horn button fly'
             ],
             pattern: [
               ['method', 'CAD drafted'],
@@ -1581,38 +1645,35 @@
         id: 'look-3',
         title: 'Look 3',
         photo: 'Look 3',
-        pieces: 'Linen chore blazer / raw cone bootcut denim',
+        pieces: 'Chore Blazer / Flared Jean',
         gallery: [],
         garments: [
           {
-            name: 'Linen Chore Blazer',
+            name: 'Chore Blazer in Japanese Linen Blend',
             details: [
-              '7oz black Japanese linen blend, 15% linen / 85% cotton',
+              '7oz 15% linen / 85% cotton Japanese linen blend in black',
+              'Interfaced with horsehair canvas at facings and lapel',
               'Split raglan sleeve construction',
-              'Center-front lapel built to both roll over and stay open',
-              'Interfaced with horsehair canvas along facings and lapel',
               'French and flat-felled seams throughout',
-              'Front waist patch pockets',
-              'Single-welt chest pocket',
+              'Center-front lapel built to both roll over and stay open',
+              'Front waist patch pockets and single-welt chest pocket',
               'Horn button closures'
             ],
             pattern: [
               ['method', 'CAD drafted'],
               ['tools', 'Gerber AccuMark, CLO3D'],
               ['base', 'Basic bodice block, altered for jacket ease and fit'],
-              ['fit tests', '3D renders in CLO3D, based on body measurements']
+              ['fit tests', '3D renders in CLO3D']
             ],
-            process: 'The raglan sleeves were drafted from measurements and sleeve inclination. The lapel was drafted to overlap as a flat extension.'
+            process: 'The raglan sleeves were drafted from body measurements and sleeve inclination. The lapel was drafted to overlap as a flat extension.'
           },
           {
-            name: 'Raw Cone Bootcut Denim',
+            name: 'Flared Jean in Indigo Cone Denim',
             details: [
-              'Contemporary take on vintage westernwear icons like the Wrangler 935 and Levi’s 517',
               '10oz 100% cotton cone denim in raw indigo, unsanforized',
-              'Classic fit from the knee up, exaggerated flare from the knee down',
-              'Five-pocket construction with coin pocket',
-              'High rise',
-              '9 ¾&quot; leg opening'
+              'High rise with a classic fit to the knee and exaggerated flare below',
+              '9 ¾&quot; leg opening',
+              'Five-pocket construction with coin pocket'
             ],
             pattern: [
               ['method', 'Flat pattern'],
@@ -1627,24 +1688,24 @@
         id: 'look-4',
         title: 'Look 4',
         photo: 'Look 4',
-        pieces: 'Asymmetrical cowl dress',
+        pieces: 'Asymmetric Cowl-Neck Dress',
         gallery: [],
         garments: [
           {
-            name: 'Asymmetrical Cowl Dress',
+            name: 'Asymmetric Cowl-Neck Dress in Sanded Twill',
             details: [
-              'Navy/black brushed twill',
+              '8oz 100% cotton sanded twill in navy/black',
+              'Full length with a flared hem',
               'Dramatized cowl with extended shoulder sleeves',
-              'Front cowl folds over to a horn button closure at the neck, whip-stitched in to create a faux lapel',
-              'Back cowl is left open, with a hook-and-eye closure into an invisible zipper',
-              'Flared hem',
+              'Flat-felled center front and shoulder seams',
               'Bias tape finish at neckline and armholes',
-              'Full length',
-              'Flat-felled center front and shoulder seams'
+              'Front cowl folds over to a horn button closure at the neck, whip-stitched in to create a faux lapel',
+              'Back cowl is left open, with a hook-and-eye closure into an invisible zipper'
             ],
             pattern: [
               ['method', 'Draped on dress form'],
-              ['base', 'Combined skirt and bodice blocks']
+              ['base', 'Combined skirt and bodice blocks'],
+              ['fit tests', 'Dress form and on body']
             ],
             process: 'Generous ease was added below the waist for a smooth flare. The side seams join below the hips, and the center front and center back seams were kept split. Extended shoulder seams create the sleeve, and extending the neckline outward created the front and back cowls.'
           }
@@ -1654,37 +1715,55 @@
         id: 'look-5',
         title: 'Look 5',
         photo: 'Look 5',
-        pieces: 'Heathered wool button vest / wool gabardine trouser with wrap skirt',
+        pieces: 'Button Vest / Relaxed Trouser / Wrap Skirt',
         gallery: [],
         garments: [
           {
-            name: 'Heathered Wool Princess-Seam Button Vest',
+            name: 'Button Vest in Heathered Wool',
             details: [
+              '6.5oz 100% heathered wool',
+              'Lined in a brown polyester/wool blend twill',
               'Armhole princess seams at front and back',
-              'Lined with a brown polyester/wool blend twill',
               'Horn button closure at overlap'
             ],
             pattern: [
               ['method', 'Flat pattern'],
-              ['base', 'Bodice block, modified to the model']
+              ['base', 'Bodice block, altered to the model'],
+              ['fit tests', 'Dress form']
             ],
             process: 'Armhole princess seams were added by slash and spread, followed by ease through the armhole, neckline, and bust. Extensions were added across center front, with a slope from the hem to the bottom of the front extension.'
           },
           {
-            name: 'Wool Gabardine Trouser with Pleated Wrap-Skirt Attachment',
+            name: 'Relaxed Trouser in Wool Gabardine',
             details: [
-              'Black 100% wool gabardine four-pocket trouser',
-              'Welted back pockets and side-slash front pockets',
-              'Zipper fly',
-              '100% woolen flannel pleated wrap skirt attaches at the waistband with horn buttons, meeting at center back',
-              'Mid-length skirt over full-length trouser'
+              '11oz 100% wool gabardine in black',
+              'Relaxed fit with a straight leg, full length',
+              'Side-slash front pockets',
+              'Welted back pockets',
+              'Zipper fly'
             ],
             pattern: [
               ['method', 'Flat pattern'],
-              ['base', 'First draft from measurements'],
+              ['base', 'Pant block from measurements'],
               ['fit tests', 'Muslin on live model']
             ],
             process: 'The trouser was first made in muslin, then went through live fit tests to approve additions in ease. Ease was controlled from the hip down to create a true straight, relaxed fit.'
+          },
+          {
+            name: 'Wrap Skirt in Woolen Flannel',
+            details: [
+              '6oz 100% woolen flannel',
+              'Knee length, worn over the trouser',
+              'Pleated throughout',
+              'Attaches at the trouser waistband with horn buttons',
+              'Split at center back with a button closure'
+            ],
+            pattern: [
+              ['method', 'Draped over the trouser'],
+              ['base', 'Basic skirt block'],
+              ['fit tests', 'Muslin on dress form, over the trouser']
+            ],
+            process: 'The skirt was draped on top of the trouser, following the waistband where the two connect. The block was slashed to create the pleats, then extended to hit the knee. The skirt’s own waistband was removed, and it was split at center back with a button closure.'
           }
         ]
       },
@@ -1692,39 +1771,40 @@
         id: 'look-6',
         title: 'Look 6',
         photo: 'Look 6',
-        pieces: 'Princess-seamed duvetyne jacket / striped wool gabardine skirt',
+        pieces: 'Fitted Jacket / Pleated Skirt',
         gallery: [],
         garments: [
           {
-            name: 'Princess-Seamed Duvetyne Fitted Jacket',
+            name: 'Fitted Jacket in Cotton Duvetyne',
             details: [
-              '100% cotton duvetyne with napped face',
-              'Fully lined with lightweight cotton lawn',
-              'Stand collar with fabric button closure',
-              'Front splits from the waist, with length extending toward center back',
+              '9oz 100% cotton duvetyne with a napped face',
+              'Lined in lightweight cotton lawn',
+              'Interfaced with horsehair canvas at front and back bodice',
+              'Princess seamed, with a front that splits from the waist and lengthens toward center back',
               'Set-in two-piece sleeve with forward twist',
-              '1&quot; jump hems at sleeve cuff and bodice',
-              'Fully interfaced with horsehair canvas at front and back bodice'
+              'Stand collar with fabric button closure',
+              '1&quot; jump hems at sleeve cuff and bodice'
             ],
             pattern: [
               ['method', 'Live draping, flat pattern'],
               ['base', 'Bodice block from model measurements'],
-              ['fit tests', 'Muslin, over several iterations']
+              ['fit tests', 'Muslin on live model']
             ],
-            process: 'Princess seams and style lines were incorporated into the block. The pattern was developed like a three-panel suit jacket, with the panels lined up side by side so the armholes, ease, and the connection from center front to center back could be worked out directly against each other. The extension was trued in muslin after the princess seams were sewn. Sleeves were drafted with a fitted bicep and a slight flare at the wrist. The lining was flat patterned, with a 1&quot; turn-up at the hem and sleeve cuffs.'
+            process: 'Princess seams and style lines were incorporated into the block. The pattern was developed like a three-panel suit jacket, with the panels lined up side by side so the armholes, ease, and the connection from center front to center back could be worked out directly against each other. The extension was trued in muslin after the princess seams were sewn, and the muslin went through several iterations before the final pattern. Sleeves were drafted with a fitted bicep and a slight flare at the wrist. The lining was flat patterned, with a 1&quot; turn-up at the hem and sleeve cuffs.'
           },
           {
-            name: 'Striped Wool Gabardine Asymmetric Pleated Skirt',
+            name: 'Pleated Skirt in Striped Wool Gabardine',
             details: [
-              '100% wool gabardine in black and grey stripe',
-              'Triple pleated along front left side',
+              '6.5oz 100% wool gabardine in black and grey stripe',
+              'Mid-length',
+              'Asymmetric triple pleat along front left side',
               'Double back darts',
-              'Invisible zipper in side seam',
-              'Mid-length'
+              'Invisible zipper at side seam'
             ],
             pattern: [
               ['method', 'Flat pattern'],
-              ['base', 'Two skirt blocks, mirrored and joined at center front']
+              ['base', 'Two skirt blocks, mirrored and joined at center front'],
+              ['fit tests', 'Muslin on live model']
             ],
             process: 'The joined block was slashed down the left side to create the asymmetrical pleats. An invisible zipper was added at the side seam to join the French seam finish. The hem was exaggerated for a mid-length flare.'
           }
@@ -1733,7 +1813,7 @@
     ]
   };
 
-  const PROJECT_SECTIONS = ['Garments &amp; Construction', 'Design', 'Marketing'];
+  const PROJECT_SECTIONS = ['Design', 'Product Development', 'Marketing'];
 
   const ALL_PROJECTS = [
     {
@@ -1742,7 +1822,7 @@
       title: 'Meridian',
       year: '2026',
       date: 'Fall 2026',
-      category: 'Garments &amp; Construction',
+      category: 'Design',
       work: 'Senior studio collection',
       blurb: 'A six-look ready-to-wear collection shown at NC State\u2019s Threads senior runway show. Awarded Best in Show: Ready-to-Wear.',
       cover: 'assets/meridian-preview.jpg',
@@ -1922,7 +2002,7 @@
     { route: 'contact', label: 'contact' }
   ];
 
-  let looksOpen = false;
+  const openLists = { looks: false, projects: false };
   let timelineNewestFirst = true;
 
   function navLink(route, currentRoute, label, cls){
@@ -1930,12 +2010,38 @@
     return `<a href="${routeHref(route)}" data-route="${route}"${classes ? ` class="${classes}"` : ''}>${label}</a>`;
   }
 
+  function toggleButton(list, label){
+    const open = openLists[list];
+    return `<button type="button" class="nav-toggle${open ? ' open' : ''}" data-toggle="${list}" aria-label="${label}" aria-expanded="${open}"></button>`;
+  }
+
+  function subList(list, html){
+    return `<div class="nav-sublist${openLists[list] ? ' open' : ''}" data-list="${list}">${html}</div>`;
+  }
+
+  function lookLinks(currentRoute){
+    return MERIDIAN.looks.map(look => navLink('meridian/' + look.id, currentRoute, look.title.toLowerCase())).join('');
+  }
+
   function buildNav(currentRoute){
     const top = currentRoute.split('/')[0];
-    return NAV_LINKS.map(l => l.feature
-      ? navLink(l.route, top, `${l.label}<span class="nav-feature-sub">senior studio collection</span>`, 'nav-feature')
-      : navLink(l.route, top, l.label)
-    ).join('');
+    return NAV_LINKS.map(l => {
+      const link = l.feature
+        ? navLink(l.route, top, `${l.label}<span class="nav-feature-sub">senior studio collection</span>`, 'nav-feature')
+        : navLink(l.route, top, l.label);
+      if(currentRoute === '') return link;
+      if(l.feature){
+        return `<div class="nav-group nav-group-feature"><div class="nav-row">${link}${toggleButton('looks', 'Show looks')}</div>${subList('looks', lookLinks(currentRoute))}</div>`;
+      }
+      if(l.route === 'projects'){
+        const projects = PROJECT_SECTIONS.map(section => `
+          <p class="nav-sublist-label">${section}</p>
+          ${ALL_PROJECTS.filter(p => p.category === section).map(p => navLink(p.route, currentRoute, p.title)).join('')}
+        `).join('');
+        return `<div class="nav-group"><div class="nav-row">${link}${toggleButton('projects', 'Show projects')}</div>${subList('projects', projects)}</div>`;
+      }
+      return link;
+    }).join('');
   }
 
   function projectListHTML(currentRoute){
@@ -1947,10 +2053,10 @@
             <a class="project-thumb" href="${routeHref(p.route)}" data-route="${p.route}" tabindex="-1" aria-hidden="true"><img src="${assetUrl(p.cover)}" alt="" loading="lazy"${p.thumb ? ` style="${p.thumb}"` : ''}></a>
             <div class="project-row">
               ${navLink(p.route, currentRoute, `<span>${p.title}</span><span class="project-year">${p.year}</span>`, p.featured ? 'featured' : '')}
-              ${p.featured ? `<button type="button" class="nav-toggle${looksOpen ? ' open' : ''}" aria-label="Show looks" aria-expanded="${looksOpen}"></button>` : ''}
+              ${p.featured ? toggleButton('looks', 'Show looks') : ''}
             </div>
             <span class="project-work">${p.work}</span>
-            ${p.featured ? `<div class="nav-sublist${looksOpen ? ' open' : ''}">${MERIDIAN.looks.map(look => navLink('meridian/' + look.id, currentRoute, look.title.toLowerCase())).join('')}</div>` : ''}
+            ${p.featured ? subList('looks', lookLinks(currentRoute)) : ''}
           </div>
         `).join('')}
       </section>
@@ -1974,10 +2080,13 @@
   document.addEventListener('click', (e) => {
     const toggle = e.target.closest('.nav-toggle');
     if(!toggle) return;
-    looksOpen = !looksOpen;
-    toggle.classList.toggle('open', looksOpen);
-    toggle.setAttribute('aria-expanded', looksOpen);
-    toggle.closest('.project-item').querySelector('.nav-sublist').classList.toggle('open', looksOpen);
+    const list = toggle.dataset.toggle;
+    const open = openLists[list] = !openLists[list];
+    document.querySelectorAll(`[data-toggle="${list}"]`).forEach(button => {
+      button.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll(`[data-list="${list}"]`).forEach(el => el.classList.toggle('open', open));
   });
 
   const wrap = document.getElementById('wrap');
@@ -2084,6 +2193,7 @@
           <article class="timeline-item${i % 2 ? ' flip' : ''}">
             <a class="timeline-photo" href="${routeHref(p.route)}" data-route="${p.route}"><img src="${assetUrl(p.cover)}" alt="${p.title}" style="aspect-ratio: ${p.ratio}"></a>
             <div class="timeline-text">
+              <span class="timeline-category">${p.category}</span>
               <h3>${p.title}</h3>
               <span class="project-work">${p.work}</span>
               <p>${p.blurb}</p>
@@ -2152,21 +2262,46 @@
     return `<iframe class="meridian-video" style="aspect-ratio: ${MERIDIAN.videoShape}" src="https://www.youtube-nocookie.com/embed/${match[1]}?rel=0&playsinline=1" title="Meridian runway video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   }
 
+  function wireMoodboard(){
+    const board = document.getElementById('moodboard');
+    const img = board.querySelector('img');
+    const files = [MERIDIAN.moodboard, MERIDIAN.moodboard.toLowerCase()].flatMap(n => ['jpg', 'png', 'jpeg'].map(type => `${n}.${type}`));
+    let i = 0;
+    const load = () => { img.src = assetUrl('assets/' + files[i]); };
+    img.addEventListener('load', () => { board.hidden = false; });
+    img.addEventListener('error', () => {
+      i++;
+      if(i < files.length) load();
+    });
+    board.addEventListener('click', () => {
+      const open = board.getAttribute('aria-expanded') !== 'true';
+      board.setAttribute('aria-expanded', open);
+      board.style.height = open ? img.offsetHeight + 2 + 'px' : '';
+      board.querySelector('span').textContent = open ? 'close moodboard' : 'view moodboard';
+    });
+    load();
+  }
+
   function viewMeridian(){
     center.className = 'feed scroll-col';
     center.innerHTML = `
       <p class="page-label meridian-title">Meridian</p>
       <p class="meridian-sub">Senior Studio Collection, Fall 2026</p>
 
-      <div class="meridian-synopsis">
-        ${MERIDIAN.synopsis.map(p => `<p>${p}</p>`).join('')}
-        <p class="meridian-award">${MERIDIAN.award}</p>
-      </div>
+      <button type="button" class="moodboard" id="moodboard" aria-expanded="false" hidden>
+        <img alt="Meridian moodboard">
+        <span>view moodboard</span>
+      </button>
 
       <section class="meridian-section">
         <h2 class="label">Runway</h2>
         ${runwayHTML()}
       </section>
+
+      <div class="meridian-synopsis">
+        ${MERIDIAN.synopsis.map(p => `<p>${p}</p>`).join('')}
+        <p class="meridian-award">${MERIDIAN.award}</p>
+      </div>
 
       <section class="meridian-section">
         <h2 class="label">Looks</h2>
@@ -2192,6 +2327,7 @@
         </div>
       </section>
     `;
+    wireMoodboard();
     wireLookPhotos();
   }
 
