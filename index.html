@@ -4,80 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>collin stockmoe</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-
-  /* ============================================
-     FONT
-     Monument Grotesk Mono is a licensed font and is
-     NOT loaded from a CDN. Drop the font files (.woff2,
-     .woff, .otf or .ttf, named as below) next
-     to this index.html and they'll be picked up
-     automatically. Until the files are added, this
-     falls back to a comparable system mono.
-
-     TYPE HIERARCHY (site-wide):
-       - Mega name (Collin / Stockmoe)  -> Bold, largest thing on any page
-       - Project / content titles       -> Bold, second tier
-       - Page headings & subheaders     -> Regular, dark, third tier
-       - Body copy (descriptions, prose) -> Light, gray, smallest
-       - Nav: current page -> bold + dark. everything else -> regular + gray
-     ============================================ */
   @font-face {
-    font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Thin.woff2') format('woff2'),
-         url('MonumentGroteskMono-Thin.woff') format('woff'),
-         url('MonumentGroteskMono-Thin.otf') format('opentype'),
-         url('MonumentGroteskMono-Thin.ttf') format('truetype');
-    font-weight: 100;
+    font-family: 'Azeret Mono';
+    src: url('/AzeretMono.woff2') format('woff2');
+    font-weight: 100 900;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
-    font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Light.woff2') format('woff2'),
-         url('MonumentGroteskMono-Light.woff') format('woff'),
-         url('MonumentGroteskMono-Light.otf') format('opentype'),
-         url('MonumentGroteskMono-Light.ttf') format('truetype');
-    font-weight: 300;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Regular.woff2') format('woff2'),
-         url('MonumentGroteskMono-Regular.woff') format('woff'),
-         url('MonumentGroteskMono-Regular.otf') format('opentype'),
-         url('MonumentGroteskMono-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Bold.woff2') format('woff2'),
-         url('MonumentGroteskMono-Bold.woff') format('woff'),
-         url('MonumentGroteskMono-Bold.otf') format('opentype'),
-         url('MonumentGroteskMono-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Italic.woff2') format('woff2'),
-         url('MonumentGroteskMono-Italic.woff') format('woff'),
-         url('MonumentGroteskMono-Italic.otf') format('opentype'),
-         url('MonumentGroteskMono-Italic.ttf') format('truetype');
-    font-weight: 400;
+    font-family: 'Azeret Mono';
+    src: url('/AzeretMono-Italic.woff2') format('woff2');
+    font-weight: 100 900;
     font-style: italic;
     font-display: swap;
   }
 
   :root{
-    --mono: 'Monument Grotesk Mono', ui-monospace, 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Consolas, Menlo, monospace;
+    --mono: 'Azeret Mono', ui-monospace, 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Consolas, Menlo, monospace;
     --w-thin: 100;
     --w-light: 300;
     --w-regular: 400;
@@ -100,7 +47,7 @@
     color: var(--black);
     font-family: var(--mono);
     height: 100%;
-    overflow: hidden; /* the columns scroll independently, not the page */
+    overflow: hidden;
   }
 
   body{
@@ -120,30 +67,19 @@
 
   strong, b{ font-weight: var(--w-bold); }
 
-  /* ============================================
-     MEGA NAME — reused on the home page and at the
-     top of every inner-page sidebar. Sized to fill
-     the fixed 320px left column edge to edge, wraps
-     to two lines (COLLIN / STOCKMOE) via block spans.
-     ============================================ */
   .mega-name{
     margin: 0 0 20px 0;
     line-height: 0.9;
   }
   .mega-name .word{
     display: block;
-    font-size: var(--name-size, 48px); /* set by fitName() to fill the column */
+    font-size: var(--name-size, 48px);
     font-weight: var(--w-bold);
     text-transform: uppercase;
     letter-spacing: -0.01em;
-    white-space: nowrap; /* always two lines: COLLIN / STOCKMOE */
+    white-space: nowrap;
   }
 
-  /* ============================================
-     INNER PAGES: 3-column grid
-     (left = identity/nav, center = routed content,
-     right = about + contact, varies per page)
-     ============================================ */
   .wrap{
     display: none;
     grid-template-columns: var(--col-left) 1px 1fr 1px var(--col-right);
@@ -176,7 +112,6 @@
   .scroll-col::-webkit-scrollbar-thumb{ background: #dcdcdc; }
   .scroll-col::-webkit-scrollbar-track{ background: transparent; }
 
-  /* ---------- LEFT (INNER PAGES): IDENTITY + NAV ---------- */
   .bio{
     padding: var(--gutter);
     display: flex;
@@ -216,9 +151,6 @@
   }
   .contact-block a.social:hover{ color: var(--gray); }
 
-  /* nav links, both the inner sidebar and the home directory:
-     current page is bold + dark, everything else is regular + gray,
-     all at the same font size */
   nav.sitenav{
     margin-top: 6px;
   }
@@ -248,15 +180,11 @@
     margin: 0 0 10px 0;
   }
 
-  /* ---------- CENTER (INNER PAGES): ROUTED CONTENT ---------- */
   .feed{
     padding: var(--gutter);
     min-height: 100%;
   }
 
-  /* page heading / kicker — sits above the larger content
-     titles it introduces (e.g. project names), so it reads
-     as a true subheader without competing with them */
   .page-label{
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -266,7 +194,6 @@
     margin: 0 0 34px 0;
   }
 
-  /* -- projects feed: one project at a time, large format -- */
   .feed-project{
     margin-bottom: 64px;
   }
@@ -340,7 +267,6 @@
     .feed-project .meta-row{ grid-template-columns: 1fr; gap: 4px; }
   }
 
-  /* -- resume page -- */
   .resume-block{ margin-bottom: 30px; }
   .resume-block .entry{
     margin-bottom: 18px;
@@ -364,7 +290,6 @@
     font-weight: var(--w-light);
   }
 
-  /* -- about page -- */
   .about-mobile-photo{
     display: none;
   }
@@ -412,8 +337,6 @@
     font-weight: var(--w-light);
   }
 
-  /* -- per-project technical info block, shown on each project's
-        own page above its pdf -- */
   .project-info{
     max-width: 640px;
     margin: 0 0 40px 0;
@@ -486,7 +409,6 @@
     }
   }
 
-  /* -- contact page -- */
   .contact-form{
     display: flex;
     flex-direction: column;
@@ -559,7 +481,6 @@
   }
   .contact-page a:hover{ color: var(--gray); }
 
-  /* ---------- RIGHT (INNER PAGES): varies per page ---------- */
   .rightcol{
     padding: var(--gutter);
     min-height: 100%;
@@ -576,14 +497,6 @@
     text-transform: lowercase;
   }
 
-  /* ============================================
-     HOME PAGE (desktop): name + description pinned
-     top-left in normal flow, directory centered via
-     absolute positioning, photo pinned top-right.
-     DOM order is intro, photo, desc, directory —
-     the same flat order mobile uses, just with the
-     photo and directory pulled out of flow.
-     ============================================ */
   .home-page{
     display: none;
     position: relative;
@@ -614,8 +527,6 @@
     margin: 0;
   }
 
-  /* photo — top right on desktop, opposite the name;
-     stacked under the name on mobile (see RESPONSIVE) */
   .home-photo-wrap{
     position: absolute;
     top: var(--gutter);
@@ -657,13 +568,10 @@
     font-weight: var(--w-bold);
   }
 
-  /* ---------- BACK TO TOP (mobile only) ---------- */
   .back-to-top{
     display: none;
   }
 
-  /* ---------- PROJECT DETAIL PAGE: pdf pages stacked in normal
-     scroll flow (used instead of a modal) ---------- */
   .pdf-pages{
     display: flex;
     flex-direction: column;
@@ -690,7 +598,6 @@
   }
   .pdf-status-inline a{ color: var(--black); }
 
-  /* ---------- SIDEBAR: projects dropdown ---------- */
   .nav-projects-row{
     display: flex;
     align-items: center;
@@ -750,13 +657,6 @@
     font-weight: var(--w-regular);
   }
 
-  /* ============================================
-     MERIDIAN (senior studio collection)
-     Featured above the rest of the nav, plus its own
-     overview page and one page per look.
-     ============================================ */
-
-  /* home directory: own block above the other links */
   nav.home-nav a.nav-feature{
     font-size: 40px;
     line-height: 1;
@@ -779,7 +679,6 @@
     color: var(--gray);
   }
 
-  /* sidebar: always bold + dark, ruled off from the links below */
   nav.sitenav a.nav-feature{
     font-size: 20px;
     line-height: 1.2;
@@ -800,7 +699,6 @@
     margin-bottom: 20px;
   }
 
-  /* overview page */
   .meridian-kicker{ margin-bottom: 8px; }
   .meridian-title{
     font-size: 40px;
@@ -908,7 +806,6 @@
     margin-bottom: 4px;
   }
 
-  /* individual look page */
   .look-back{
     display: inline-block;
     margin-bottom: 22px;
@@ -1003,7 +900,6 @@
     .look-hero{ grid-template-columns: 1fr; gap: 22px; }
   }
 
-  /* ---------- RESPONSIVE ---------- */
   @media (max-width: 1080px){
     html, body{ overflow: auto; height: auto; }
     body:not(.is-home) .wrap,
@@ -1033,9 +929,6 @@
       display: none !important;
     }
 
-    /* name: centered as a block on the page, but its own text stays
-       flush-left, so COLLIN and STOCKMOE share the same left edge.
-       identical on the home page and every inner page. */
     .mega-name{
       width: fit-content;
       margin: 0 auto 20px auto;
@@ -1043,10 +936,6 @@
     }
     .mega-name .word{ font-size: clamp(40px, 13vw, 84px); }
 
-    /* ---- HOME: name, photo, description, directory — in that order.
-       DOM order already matches this, so no flex `order` is needed
-       here at all — just switch from absolute-centered directory to
-       normal stacked flow. ---- */
     body.is-home .home-page{
       display: block;
       height: auto;
@@ -1082,11 +971,6 @@
       width: auto;
     }
 
-    /* ---- INNER PAGES: name, then a compact horizontal nav right
-       below it, then (about page only) the headshot. Order and
-       whether the photo exists at all is decided in JS at render
-       time (see renderLeftInner) rather than via CSS order/display
-       toggles, which is more reliable across browsers. ---- */
     .bio nav.sitenav{
       margin-top: 14px;
       display: flex;
@@ -1097,14 +981,11 @@
       display: inline-block;
       margin-bottom: 0;
     }
-    /* sidebar photo is desktop-only now — always off on mobile,
-       regardless of route, so there's no per-page state to leak */
+
     .bio .headshot{
       display: none;
     }
 
-    /* About page's own photo, shown in the page content itself
-       (mobile only — desktop still gets it from the sidebar) */
     .about-mobile-photo{
       display: block;
       width: 100%;
@@ -1147,7 +1028,6 @@
 </head>
 <body>
 
-<!-- HOME: name + description top-left, directory truly centered -->
 <div class="home-page" id="homePage">
   <div class="home-intro" id="homeIntro"></div>
   <div class="home-photo-wrap" id="homePhotoWrap"></div>
@@ -1157,7 +1037,6 @@
   </div>
 </div>
 
-<!-- INNER PAGES: identity/nav (left) + routed content (center) + right column (varies per page) -->
 <div class="wrap" id="wrap">
   <aside class="scroll-col" id="leftcol"></aside>
   <div class="rule-v" id="ruleLeft"></div>
@@ -1166,21 +1045,11 @@
   <aside class="rightcol scroll-col" id="rightcol"></aside>
 </div>
 
-<!-- back to top — mobile only, sits after whichever container is active -->
 <button class="back-to-top" id="backToTop" type="button">back to top &uarr;</button>
 
-<!-- PDF.js — renders each project's PDF pages to canvas directly in
-     the page, so viewing is consistent across desktop and mobile
-     instead of depending on each browser's native PDF plugin -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script>
-  // ---- clean URL routing (no #) ----
-  // GitHub Pages serves static files with no server-side rewrites, so a
-  // hard refresh or direct link to e.g. /projects would normally 404.
-  // 404.html stores the path the visitor actually wanted and bounces
-  // back here; this restores it into the address bar before anything
-  // else runs, with no visible reload.
   (function(){
     const redirect = sessionStorage.redirect;
     delete sessionStorage.redirect;
@@ -1189,7 +1058,6 @@
     }
   })();
 
-  // ---- project data (display order = Saddles, Dress Trousers, Modern Americana, Universal Design) ----
   const PROJECTS = [
     {
       id: 'saddles',
@@ -1266,24 +1134,9 @@
     }
   ];
 
-  // ---- MERIDIAN (senior studio collection) ----
-  // FILES, all in the assets folder, names exactly as written:
-  //   assets/Look 1.jpg ... assets/Look 6.jpg (capital L)
-  // Look photos can be .jpg, .jpeg, .png or .webp.
-  //
-  // MORE PHOTOS ON A LOOK PAGE: upload them to assets, then list the
-  // full file names in that look's "gallery", for example
-  //   gallery: ['Look 1 collar.jpg', 'Look 1 back.jpg']
-  //
-  // RUNWAY VIDEO: paste the YouTube link between the quotes on the
-  // "youtube" line below, for example
-  //   youtube: 'https://www.youtube.com/watch?v=_V6gL7ROtOE',
-  // Any YouTube link works (watch, youtu.be, shorts). The video must be
-  // Public or Unlisted. If it was filmed vertically, change videoShape
-  // to '9 / 16'.
   const CAD = 'Gerber AccuMark and CLO3D';
   const MERIDIAN = {
-    youtube: '',
+    youtube: 'https://www.youtube.com/watch?v=_V6gL7ROtOE',
     videoShape: '16 / 9',
     date: 'Fall 2026',
     context: 'Senior Studio Collection, NC State University',
@@ -1481,17 +1334,11 @@
   const PROJECT_IDS = PROJECTS.map(p => p.id);
   const LOOK_IDS = MERIDIAN.looks.map(l => l.id);
 
-  // true for a real two-segment page: projects/<id> or meridian/<look>
   function isSubRoute(parent, id){
     return (parent === 'projects' && PROJECT_IDS.includes(id))
       || (parent === 'meridian' && LOOK_IDS.includes(id));
   }
 
-  // works whether this site lives at a domain root (username.github.io/)
-  // or a project subpath (username.github.io/reponame/) — derives the
-  // base from whatever the current path actually is, so nothing here
-  // needs to be hand-configured per repo. Handles both single-segment
-  // routes (/about) and two-segment project pages (/projects/saddles).
   function computeBasePath(){
     let path = location.pathname.replace(/\/+$/, '');
     const segments = path.split('/');
@@ -1511,17 +1358,10 @@
     return route === '' ? BASE_PATH : BASE_PATH + route;
   }
 
-  // repo-relative file paths (images, PDFs) must always resolve against
-  // the site root, not the current URL — a plain relative path like
-  // "assets/headshot.png" breaks once the URL is two segments deep
-  // (e.g. /projects/saddles), since the browser resolves it against
-  // that page's own directory instead of the site root.
   function assetUrl(path){
-    return BASE_PATH + encodeURI(path); // encodeURI: file names can have spaces
+    return BASE_PATH + encodeURI(path);
   }
 
-  // returns '', 'meridian', 'projects', 'about', 'resume', 'contact',
-  // 'projects/<id>' for a project's page or 'meridian/<look>' for a look
   function currentRouteFromPath(){
     let path = location.pathname;
     if(path.startsWith(BASE_PATH)) path = path.slice(BASE_PATH.length);
@@ -1535,10 +1375,6 @@
     return '';
   }
 
-
-
-  // ---- PDF viewer (renders each project's pages inline on its own
-  // page, lazily as they scroll into view, instead of a modal) ----
   const PDF_LIB_READY = typeof pdfjsLib !== 'undefined';
   if(PDF_LIB_READY){
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -1593,7 +1429,7 @@
 
     try{
       const doc = await pdfjsLib.getDocument(pdfUrl).promise;
-      if(token !== pdfDetailToken) return; // navigated away while loading
+      if(token !== pdfDetailToken) return;
 
       pagesEl.innerHTML = '';
       for(let i = 1; i <= doc.numPages; i++){
@@ -1641,12 +1477,10 @@
     });
   }
 
-  // ---- back to top (mobile) ----
   document.getElementById('backToTop').addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // ---- shared nav link data ----
   const NAV_LINKS = [
     { route: 'meridian', label: 'meridian', feature: true },
     { route: '', label: 'home' },
@@ -1659,19 +1493,12 @@
   let projectsNavOpen = false;
   let meridianNavOpen = false;
 
-  // opts.projectsDropdown adds a collapsible list of project links
-  // under "projects" — used in the persistent sidebar, not the home
-  // page's centered directory. Its open/closed state is controlled
-  // only by the toggle button, the same on every page (including the
-  // projects page itself), so it never fights the user's choice.
   function buildNav(currentRoute, opts){
     opts = opts || {};
     const inProjectsArea = currentRoute === 'projects' || currentRoute.startsWith('projects/');
     const inMeridian = currentRoute === 'meridian' || currentRoute.startsWith('meridian/');
 
     return NAV_LINKS.map(l => {
-      // MERIDIAN is featured: large on the home page, and ruled off
-      // above the other links (with a list of looks) in the sidebar
       if(l.feature){
         const cls = `nav-feature${inMeridian ? ' current' : ''}`;
         if(!opts.projectsDropdown){
@@ -1724,9 +1551,6 @@
   const center = document.getElementById('center-content');
   const rightcol = document.getElementById('rightcol');
 
-  // sizes the name so STOCKMOE fills the left column on one line, in
-  // whichever font has loaded. 248px = the 320px column, less its
-  // padding and room for a scrollbar. (Mobile sizes it in CSS.)
   function fitName(){
     const probe = document.createElement('h1');
     probe.className = 'mega-name';
@@ -1745,8 +1569,6 @@
 
   const MEGA_NAME = '<span class="word">Collin</span><span class="word">Stockmoe</span>';
 
-  // ---- RIGHT COLUMN (inner pages): About+Contact by default,
-  // Contact only on Resume, hidden entirely on About (see route()) ----
   function renderRight(hash){
     const showAbout = hash !== 'resume' && hash !== 'about';
     rightcol.innerHTML = `
@@ -1767,8 +1589,6 @@
     `;
   }
 
-  // ---- HOME: name + description grouped top-left on desktop;
-  // reordered to name / photo / description / directory on mobile ----
   function renderHome(){
     homeIntro.innerHTML = `<h1 class="mega-name">${MEGA_NAME}</h1>`;
     homeDesc.innerHTML = `
@@ -1779,10 +1599,6 @@
     homeDirectory.innerHTML = `<nav class="home-nav">${buildNav('')}</nav>`;
   }
 
-  // ---- LEFT COLUMN (inner pages): mega name + nav + (about only) photo.
-  // Desktop keeps name / photo / nav order; mobile reorders to
-  // name / nav / photo via CSS so the header matches the home page
-  // and the photo only shows on About. ----
   function renderLeftInner(currentRoute){
     leftcol.className = 'bio scroll-col';
     leftcol.innerHTML = `
@@ -1804,7 +1620,6 @@
     });
   }
 
-  // ---- CENTER: projects page (visual feed, in specified order, + secondary list) ----
   function projectCardHTML(p){
     const href = routeHref('projects/' + p.id);
     return `
@@ -1852,17 +1667,14 @@
     }
   }
 
-  // ---- MERIDIAN: shared helpers ----
   const LOOK_PHOTO_TYPES = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
-  const lookPhotoFound = {}; // remembers which file type each look uses
+  const lookPhotoFound = {};
 
   function lookPhotoHTML(look){
     const type = lookPhotoFound[look.photo] || LOOK_PHOTO_TYPES[0];
     return `<span class="look-frame"><img src="${assetUrl(`assets/${look.photo}.${type}`)}" data-look-photo="${look.photo}" alt="Meridian ${look.title}: ${look.pieces}"></span>`;
   }
 
-  // tries each file type in turn; if no photo is uploaded yet, shows a
-  // plain labelled frame instead of a broken image
   function wireLookPhotos(){
     center.querySelectorAll('img[data-look-photo]').forEach(img => {
       const name = img.dataset.lookPhoto;
@@ -1880,15 +1692,12 @@
     });
   }
 
-  // turns MERIDIAN.youtube into an embedded player (nothing autoplays);
-  // until a link is added, shows a plain labelled frame
   function runwayHTML(){
     const match = MERIDIAN.youtube.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
     if(!match) return '<div class="media-missing video">runway video coming soon</div>';
     return `<iframe class="meridian-video" style="aspect-ratio: ${MERIDIAN.videoShape}" src="https://www.youtube-nocookie.com/embed/${match[1]}?rel=0&playsinline=1" title="Meridian runway video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   }
 
-  // ---- CENTER: Meridian overview (synopsis, runway video, looks, credits) ----
   function viewMeridian(){
     center.className = 'feed scroll-col';
     center.innerHTML = `
@@ -1931,7 +1740,6 @@
     wireLookPhotos();
   }
 
-  // ---- CENTER: one look (photo, garment details, extra photos, prev/next) ----
   function viewLook(id){
     const index = MERIDIAN.looks.findIndex(l => l.id === id);
     const look = MERIDIAN.looks[index];
@@ -2087,13 +1895,7 @@
     center.innerHTML = `
       <p class="page-label">Contact</p>
 
-      <!--
-        FORM SETUP: this posts to Formspree (https://formspree.io), a free
-        service that forwards form submissions straight to an inbox with
-        no backend required. Replace YOUR_FORM_ID below with the endpoint
-        Formspree gives you after you create a free account and a new form.
-      -->
-      <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form class="contact-form" id="contactForm">
         <label>name
           <input type="text" name="name" required>
         </label>
@@ -2120,28 +1922,14 @@
 
     const form = document.getElementById('contactForm');
     const status = document.getElementById('formStatus');
-    const submitBtn = form.querySelector('.form-submit');
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      status.textContent = 'sending...';
-      submitBtn.disabled = true;
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-        if(res.ok){
-          status.textContent = 'message sent — thanks, i will get back to you soon.';
-          form.reset();
-        } else {
-          status.textContent = 'something went wrong. please email me directly instead.';
-        }
-      } catch(err){
-        status.textContent = 'something went wrong. please email me directly instead.';
-      }
-      submitBtn.disabled = false;
+      const data = new FormData(form);
+      const subject = encodeURIComponent(data.get('subject'));
+      const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`);
+      location.href = `mailto:collinstockmoe@gmail.com?subject=${subject}&body=${body}`;
+      status.textContent = 'opening your email app to send. if nothing opens, email me directly below.';
     });
   }
 
@@ -2180,11 +1968,9 @@
     }
 
     if(!current || !(INNER_ROUTES[current] || isProjectDetail || isLook)){
-      // HOME: name + description top-left, directory centered
       document.body.classList.add('is-home');
       renderHome();
     } else {
-      // INNER PAGES: mega name + photo + nav (left) / routed content (center) / right column (varies)
       document.body.classList.remove('is-home');
       renderLeftInner(current);
 
@@ -2207,10 +1993,6 @@
     }
     window.scrollTo(0, 0);
 
-    // mobile Safari can retain a stale (too-tall) document height after
-    // a dynamic DOM update shrinks the page — forcing a reflow here
-    // makes it recalculate immediately instead of leaving blank space
-    // at the bottom until the user interacts with the page again
     requestAnimationFrame(() => {
       document.body.style.display = 'none';
       void document.body.offsetHeight;
@@ -2218,8 +2000,6 @@
     });
   }
 
-  // intercept clicks on internal nav links so navigation happens
-  // instantly via pushState instead of a full page reload
   document.addEventListener('click', (e) => {
     if(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const link = e.target.closest('a[data-route]');

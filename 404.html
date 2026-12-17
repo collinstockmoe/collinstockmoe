@@ -4,16 +4,9 @@
 <meta charset="UTF-8">
 <title>collin stockmoe</title>
 <script>
-  // GitHub Pages has no server-side rewrites, so a direct link or a hard
-  // refresh on a clean route (e.g. /projects) lands here instead of
-  // index.html. This stores the path that was actually requested and
-  // bounces back to the site root, where index.html's own script picks
-  // the stored path back up and restores it into the address bar.
   var KNOWN_ROUTES = ['meridian', 'projects', 'about', 'resume', 'contact'];
   var segments = location.pathname.split('/').filter(Boolean);
 
-  // the site root is everything before the first known route, so this
-  // also covers two-part pages like /projects/saddles and /meridian/look-1
   var cut = 0;
   for (var i = 0; i < segments.length; i++) {
     if (KNOWN_ROUTES.indexOf(segments[i]) !== -1) { cut = i; break; }
