@@ -9,22 +9,15 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   @font-face {
-    font-family: 'Azeret Mono';
-    src: url('/AzeretMono.woff2') format('woff2');
-    font-weight: 100 900;
+    font-family: 'Monument Grotesk Mono';
+    src: url('/MonumentGrotesk-Mono.ttf') format('truetype');
+    font-weight: 400;
     font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Azeret Mono';
-    src: url('/AzeretMono-Italic.woff2') format('woff2');
-    font-weight: 100 900;
-    font-style: italic;
     font-display: swap;
   }
 
   :root{
-    --mono: 'Azeret Mono', ui-monospace, 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Consolas, Menlo, monospace;
+    --mono: 'Monument Grotesk Mono', ui-monospace, 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Consolas, Menlo, monospace;
     --w-thin: 100;
     --w-light: 300;
     --w-regular: 400;
@@ -68,7 +61,7 @@
   strong, b{ font-weight: var(--w-bold); }
 
   .mega-name{
-    margin: 0 0 20px 0;
+    margin: 0 0 26px 0;
     line-height: 0.9;
   }
   .mega-name .word{
@@ -78,6 +71,8 @@
     text-transform: uppercase;
     letter-spacing: -0.01em;
     white-space: nowrap;
+    position: relative;
+    top: -0.22em;
   }
 
   .wrap{
@@ -281,6 +276,17 @@
   .resume-block ul{
     margin: 6px 0 0 0;
     padding-left: 16px;
+  }
+  .resume-block li,
+  .look-garment li{
+    list-style: none;
+    position: relative;
+  }
+  .resume-block li::before,
+  .look-garment li::before{
+    content: '\2022';
+    position: absolute;
+    left: -14px;
   }
   .resume-block li{
     margin-bottom: 4px;
@@ -657,56 +663,35 @@
     font-weight: var(--w-regular);
   }
 
-  nav.home-nav a.nav-feature{
-    font-size: 40px;
-    line-height: 1;
-    font-weight: var(--w-bold);
+  nav.home-nav a.nav-feature,
+  nav.sitenav a.nav-feature{
     color: var(--black);
-    width: auto;
-    padding-bottom: 24px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--line);
+    font-weight: var(--w-bold);
   }
-  nav.home-nav a.nav-feature:hover{ color: var(--gray); }
-  .nav-feature .nav-feature-sub{
+  nav.home-nav a.nav-feature:hover,
+  nav.sitenav a.nav-feature:hover{ color: var(--gray); }
+  .nav-feature-sub{
     display: block;
-    margin-top: 10px;
-    font-size: 12px;
+    margin-top: 4px;
+    font-size: 11px;
     line-height: 1.4;
     font-weight: var(--w-light);
     letter-spacing: 0.01em;
     text-transform: lowercase;
     color: var(--gray);
   }
+  .nav-feature-block .nav-projects-row{ align-items: flex-start; }
+  .nav-feature-block .nav-toggle{ margin-top: 6px; }
 
-  nav.sitenav a.nav-feature{
-    font-size: 20px;
-    line-height: 1.2;
-    font-weight: var(--w-bold);
-    text-transform: uppercase;
-    color: var(--black);
-  }
-  nav.sitenav a.nav-feature:hover{ color: var(--gray); }
-  nav.sitenav a.nav-feature.current{
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
-  }
-  nav.sitenav .nav-projects-row a.nav-feature{ margin-bottom: 0; }
-  .nav-feature-block .nav-sublist{ margin-top: 0; }
-  .nav-feature-block{
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 20px;
-  }
-
-  .meridian-kicker{ margin-bottom: 8px; }
   .meridian-title{
-    font-size: 40px;
-    line-height: 1;
     font-weight: var(--w-bold);
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
+    margin-bottom: 4px;
+  }
+  .meridian-sub{
     margin: 0 0 28px 0;
+    font-size: 13px;
+    color: var(--gray);
+    text-transform: lowercase;
   }
   .meridian-synopsis{
     max-width: 68ch;
@@ -718,6 +703,11 @@
     color: var(--gray);
     font-weight: var(--w-light);
     margin: 0 0 18px 0;
+  }
+  .meridian-synopsis p.meridian-award{
+    color: var(--black);
+    font-weight: var(--w-bold);
+    margin-top: 24px;
   }
   .meridian-section{ margin-bottom: 56px; }
   .meridian-video{
@@ -814,13 +804,17 @@
   }
   .look-hero{
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 30px;
     align-items: start;
     max-width: 900px;
-    margin-bottom: 44px;
+    margin-bottom: 48px;
   }
-  .look-hero .look-frame{ margin-bottom: 0; }
+  .look-hero .look-frame{
+    position: sticky;
+    top: var(--gutter);
+    margin-bottom: 0;
+  }
   .look-hero .look-frame img{ filter: none; }
   .look-hero h2.look-title{
     font-size: 30px;
@@ -828,32 +822,40 @@
     font-weight: var(--w-bold);
     text-transform: uppercase;
     letter-spacing: 0.01em;
-    margin: 0 0 14px 0;
+    margin: -8px 0 4px 0;
   }
-  .look-hero .look-desc{
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--gray);
+  .look-hero .look-date{
     margin: 0 0 24px 0;
+    font-size: 12.5px;
+    color: var(--gray);
+    text-transform: lowercase;
   }
-  .look-hero .stat-list .stat{ flex-direction: column; gap: 0; }
-  .look-garments{
-    max-width: 900px;
-    padding-top: 26px;
-    border-top: 1px solid #eaeaea;
+  .look-garment{ margin-bottom: 26px; }
+  .look-garment:last-child{ margin-bottom: 0; }
+  .look-garment h3{
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: var(--w-regular);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 10px 0;
   }
-  .look-garments ul{
+  .look-garment h3 .num{ color: var(--gray); }
+  .look-garment ul{
     margin: 0;
     padding-left: 16px;
   }
-  .look-garments li{
-    font-size: 13.5px;
-    line-height: 1.6;
+  .look-garment li{
+    font-size: 12.5px;
+    line-height: 1.55;
     color: var(--gray);
-    margin-bottom: 6px;
-    max-width: 62ch;
+    margin-bottom: 4px;
   }
-  .look-garments .process{ margin-top: 22px; }
+  .look-patterns{ max-width: 900px; }
+  .look-patterns > h2.label{ margin-bottom: 22px; }
+  .look-patterns .stat{ font-size: 12.5px; }
+  .look-patterns .stat-label{ width: 13ch; }
+  .look-patterns .about-section p{ margin-top: 18px; }
   .look-gallery{
     display: flex;
     flex-direction: column;
@@ -884,20 +886,18 @@
   @media (min-width: 1081px) and (max-width: 1280px){
     .look-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .look-hero{ grid-template-columns: 1fr; }
-    .look-garments .about-section{ grid-template-columns: 1fr; gap: 12px; }
+    .look-hero .look-frame{ position: static; }
+    .look-patterns .about-section{ grid-template-columns: 1fr; gap: 12px; }
   }
   @media (max-width: 1080px){
     nav.home-nav a.nav-feature{ text-align: center; }
-    .bio nav.sitenav .nav-feature-block{
-      flex: 0 0 100%;
-      margin-bottom: 4px;
-      padding-bottom: 14px;
-    }
+    .bio nav.sitenav .nav-feature-block{ flex: 0 0 100%; }
     .nav-feature-block .nav-projects-row{ margin-bottom: 0; }
   }
   @media (max-width: 760px){
     .look-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
     .look-hero{ grid-template-columns: 1fr; gap: 22px; }
+    .look-hero .look-frame{ position: static; }
   }
 
   @media (max-width: 1080px){
@@ -1134,16 +1134,14 @@
     }
   ];
 
-  const CAD = 'Gerber AccuMark and CLO3D';
   const MERIDIAN = {
     youtube: 'https://www.youtube.com/watch?v=_V6gL7ROtOE',
     videoShape: '16 / 9',
-    date: 'Fall 2026',
-    context: 'Senior Studio Collection, NC State University',
     synopsis: [
-      '<em>Meridian</em> is built around a single idea: balance isn\u2019t a compromise; it\u2019s a line where two opposing forces meet and hold each other steady. Modern life is built for ease; everything moves faster, cleaner, more precise, until the process behind it disappears completely. But it\u2019s the process, the balance, the imperfection, that makes something feel real rather than manufactured. <em>Meridian</em> explores that tension, emphasizing the contrast and allowing the space between these forces to feel like comfort rather than discomfort. That tension shapes how the collection is constructed: masculine &amp; feminine, precision &amp; wear, rigid &amp; soft, military &amp; romance.',
-      'As a design language, <em>Meridian</em> redefines vintage &amp; contemporary design, emphasizing material and silhouette stories. Soft tailoring and rigid workwear are reinterpreted while respecting the garments and construction that have survived decades. Utilitarian edges and a lack of ornamentation drive the focus on necessity &amp; restraint, only pushing forward what is needed. Heavily influenced by the surge of minimalism that emerged in the 1990s after years of 1980s glamour, the lack of excess makes every design choice conscious and thoughtful.'
+      '<em>Meridian</em> is built around a single idea: balance isn’t a compromise; it’s a line where two opposing forces meet and hold each other steady. Modern life is built for ease; everything moves faster, cleaner, more precise, until the process behind it disappears completely. But it’s the process, the balance, the imperfection, and the tension behind all of them that create the human experience. <em>Meridian</em> explores that tension, emphasizing the contrast and allowing the space between these forces to feel like comfort rather than discomfort. That tension shapes how the collection is constructed: masculine &amp; feminine, precision &amp; wear, rigid &amp; soft, military &amp; romance.',
+      'These six looks were created for NC State’s Threads senior runway show, where Fashion Product Development majors bring their experience and learning together in a tangible runway collection. My collection focused on ready-to-wear, and each garment was created to stand on its own as a wearable piece that fits within a broader theme. The design direction emphasizes material stories and silhouette, with a background in vintage and minimalism.'
     ],
+    award: 'Awarded Best in Show: Ready-to-Wear',
     models: ['Pierce Plante', 'Patrick Manrique', 'Damion Chapman', 'Tobyn Night', 'Penelope Allen', 'Lauren Moreton'],
     songs: [
       'Aldehydes &amp; Ketones \u2014 Ecco2k',
@@ -1167,7 +1165,13 @@
               'Slightly boxy through the chest, fitted at the shoulders and neckline, with a slight drop shoulder',
               'Flat-felled seams throughout'
             ],
-            process: `Pattern drafted in ${CAD}, beginning with a basic bodice block adjusted for jacket ease. Ease was extended along the chest and armholes until the block fit correctly in virtual CLO3D fittings. Placket extension, collar, sleeves, cuffs, and facings were all drafted in Gerber AccuMark.`
+            pattern: [
+              ['method', 'CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Basic bodice block, adjusted for jacket ease'],
+              ['fit tests', '3D renders in CLO3D, based on measurements']
+            ],
+            process: 'Ease was extended along the chest and armholes until the jacket block was correct in virtual fittings. The placket extension, collar, sleeves, cuffs, and facings were all drafted in Gerber AccuMark.'
           },
           {
             name: 'Relaxed Wool Gabardine Trousers',
@@ -1179,7 +1183,13 @@
               'Denim waistband',
               'Horn button closures'
             ],
-            process: `Patterned in ${CAD}, beginning with a custom pant block. Ease and fit were added within the process.`
+            pattern: [
+              ['method', 'Flat pattern, CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Custom flat-drafted pant block'],
+              ['fit tests', 'Muslin']
+            ],
+            process: 'Ease and fit were added throughout the process. Fit was worked out in muslin, then transferred into CAD.'
           }
         ]
       },
@@ -1198,9 +1208,15 @@
               'Extended 3.5&quot; point collar',
               'Front chest pockets inspired by OG-107 construction',
               'Horn button closures',
-              'Sleeve plackets and open cuffs'
+              'French placket across center front'
             ],
-            process: `Patterned in ${CAD}, beginning in AccuMark with a basic shirt block, then altered for ease and fit. Collar, collar stand, sleeves, and extension were drafted to form. Pinstripes were matched pattern-to-pattern during cutting.`
+            pattern: [
+              ['method', 'CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Basic shirt block, altered for ease and fit'],
+              ['fit tests', '3D renders in CLO3D']
+            ],
+            process: 'The collar, collar stand, sleeves, and extension were drafted to form. Pinstripes were matched pattern-to-pattern during cutting.'
           },
           {
             name: '1930s Flared Work Pants',
@@ -1213,7 +1229,13 @@
               'Split center-back waistband with double adjustable cinches running from back dart to side seam',
               'Horn button-fly front closure'
             ],
-            process: `Patterned in ${CAD}, beginning with a custom pant block. Details were then added by fit within Gerber AccuMark.`
+            pattern: [
+              ['method', 'CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Custom pant block'],
+              ['fit tests', '3D renders in CLO3D']
+            ],
+            process: 'Once the block was created, details were added by fit in Gerber AccuMark. Length was extended to give a small break at the hem. After the CLO3D fit tests, final adjustments were made in AccuMark.'
           }
         ]
       },
@@ -1235,16 +1257,31 @@
               'Front waist patch pockets',
               'Single-welt chest pocket',
               'Horn button closures'
-            ]
+            ],
+            pattern: [
+              ['method', 'CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Basic bodice block, altered for jacket ease and fit'],
+              ['fit tests', '3D renders in CLO3D, based on body measurements']
+            ],
+            process: 'The raglan sleeves were drafted from measurements and sleeve inclination. The lapel was drafted to overlap as a flat extension.'
           },
           {
             name: 'Raw Cone Bootcut Denim',
             details: [
-              'Contemporary take on vintage westernwear icons like the Wrangler 935 and Levi\u2019s 517',
+              'Contemporary take on vintage westernwear icons like the Wrangler 935 and Levi’s 517',
               '10oz 100% cotton cone denim in raw indigo, unsanforized',
-              'Classic fit from the knee up, exaggerated flare from the knee down'
+              'Classic fit from the knee up, exaggerated flare from the knee down',
+              'Five-pocket construction with coin pocket',
+              'High rise',
+              '9 ¾&quot; leg opening'
             ],
-            process: 'Flat pattern drafted from a customized basic pant block and altered for fit.'
+            pattern: [
+              ['method', 'Flat pattern'],
+              ['base', 'Basic pant block'],
+              ['fit tests', 'Muslin on live model']
+            ],
+            process: 'The block was altered for fit throughout the process, then adjusted into the final pattern after the muslin fittings.'
           }
         ]
       },
@@ -1264,8 +1301,14 @@
               'Back cowl is left open, with a hook-and-eye closure into an invisible zipper',
               'Flared hem',
               'Bias tape finish at neckline and armholes',
-              'Full length'
-            ]
+              'Full length',
+              'Flat-felled center front and shoulder seams'
+            ],
+            pattern: [
+              ['method', 'Draped on dress form'],
+              ['base', 'Combined skirt and bodice blocks']
+            ],
+            process: 'Generous ease was added below the waist for a smooth flare. The side seams join below the hips, and the center front and center back seams were kept split. Extended shoulder seams create the sleeve, and extending the neckline outward created the front and back cowls.'
           }
         ]
       },
@@ -1282,7 +1325,12 @@
               'Armhole princess seams at front and back',
               'Lined with a brown polyester/wool blend twill',
               'Horn button closure at overlap'
-            ]
+            ],
+            pattern: [
+              ['method', 'Flat pattern'],
+              ['base', 'Bodice block, modified to the model']
+            ],
+            process: 'Armhole princess seams were added by slash and spread, followed by ease through the armhole, neckline, and bust. Extensions were added across center front, with a slope from the hem to the bottom of the front extension.'
           },
           {
             name: 'Wool Gabardine Trouser with Pleated Wrap-Skirt Attachment',
@@ -1292,7 +1340,13 @@
               'Zipper fly',
               '100% woolen flannel pleated wrap skirt attaches at the waistband with horn buttons, meeting at center back',
               'Mid-length skirt over full-length trouser'
-            ]
+            ],
+            pattern: [
+              ['method', 'Flat pattern'],
+              ['base', 'First draft from measurements'],
+              ['fit tests', 'Muslin on live model']
+            ],
+            process: 'The trouser was first made in muslin, then went through live fit tests to approve additions in ease. Ease was controlled from the hip down to create a true straight, relaxed fit.'
           }
         ]
       },
@@ -1313,7 +1367,13 @@
               'Set-in two-piece sleeve with forward twist',
               '1&quot; jump hems at sleeve cuff and bodice',
               'Fully interfaced with horsehair canvas at front and back bodice'
-            ]
+            ],
+            pattern: [
+              ['method', 'Live draping, flat pattern'],
+              ['base', 'Bodice block from model measurements'],
+              ['fit tests', 'Muslin, over several iterations']
+            ],
+            process: 'Princess seams and style lines were incorporated into the block. The pattern was developed like a three-panel suit jacket, with the panels lined up side by side so the armholes, ease, and the connection from center front to center back could be worked out directly against each other. The extension was trued in muslin after the princess seams were sewn. Sleeves were drafted with a fitted bicep and a slight flare at the wrist. The lining was flat patterned, with a 1&quot; turn-up at the hem and sleeve cuffs.'
           },
           {
             name: 'Striped Wool Gabardine Asymmetric Pleated Skirt',
@@ -1323,7 +1383,12 @@
               'Double back darts',
               'Invisible zipper in side seam',
               'Mid-length'
-            ]
+            ],
+            pattern: [
+              ['method', 'Flat pattern'],
+              ['base', 'Two skirt blocks, mirrored and joined at center front']
+            ],
+            process: 'The joined block was slashed down the left side to create the asymmetrical pleats. An invisible zipper was added at the side seam to join the French seam finish. The hem was exaggerated for a mid-length flare.'
           }
         ]
       }
@@ -1511,7 +1576,7 @@
         return `
           <div class="nav-feature-block">
             <div class="nav-projects-row">
-              <a href="${routeHref(l.route)}" data-route="${l.route}" class="${cls}">${l.label}</a>
+              <a href="${routeHref(l.route)}" data-route="${l.route}" class="${cls}">${l.label}<span class="nav-feature-sub">senior studio collection</span></a>
               <button type="button" class="nav-toggle${meridianNavOpen ? ' open' : ''}" id="navMeridianToggle" aria-label="Toggle look list"></button>
             </div>
             <div class="nav-sublist${meridianNavOpen ? ' open' : ''}">${lookLinks}</div>
@@ -1701,11 +1766,12 @@
   function viewMeridian(){
     center.className = 'feed scroll-col';
     center.innerHTML = `
-      <p class="page-label meridian-kicker">Senior Studio Collection</p>
-      <h2 class="meridian-title">Meridian</h2>
+      <p class="page-label meridian-title">Meridian</p>
+      <p class="meridian-sub">Senior Studio Collection, Fall 2026</p>
 
       <div class="meridian-synopsis">
         ${MERIDIAN.synopsis.map(p => `<p>${p}</p>`).join('')}
+        <p class="meridian-award">${MERIDIAN.award}</p>
       </div>
 
       <section class="meridian-section">
@@ -1755,25 +1821,26 @@
         ${lookPhotoHTML(look)}
         <div>
           <h2 class="look-title">${look.title}</h2>
-          <p class="look-desc">${look.pieces}</p>
-          <div class="stat-list">
-            <div class="stat"><span class="stat-label">date</span><span class="stat-value">${MERIDIAN.date}</span></div>
-            <div class="stat"><span class="stat-label">context</span><span class="stat-value">${MERIDIAN.context}</span></div>
+          <p class="look-date">Meridian, Fall 2026</p>
+          ${look.garments.map((g, i) => `
+          <div class="look-garment">
+            <h3><span class="num">0${i + 1}</span> / ${g.name}</h3>
+            <ul>${g.details.map(d => `<li>${d}</li>`).join('')}</ul>
           </div>
+          `).join('')}
         </div>
       </div>
 
-      <div class="look-garments">
+      <div class="look-patterns">
+        <h2 class="label">Pattern Development</h2>
         ${look.garments.map((g, i) => `
           <div class="about-section">
             <div class="sec-label"><span class="num">0${i + 1}</span> / ${g.name}</div>
             <div>
-              <ul>${g.details.map(d => `<li>${d}</li>`).join('')}</ul>
-              ${g.process ? `
-              <div class="process">
-                <h2 class="label">Pattern Development</h2>
-                <p>${g.process}</p>
-              </div>` : ''}
+              <div class="stat-list">
+                ${g.pattern.map(([label, value]) => `<div class="stat"><span class="stat-label">${label}</span><span class="stat-value">${value}</span></div>`).join('')}
+              </div>
+              <p>${g.process}</p>
             </div>
           </div>
         `).join('')}
