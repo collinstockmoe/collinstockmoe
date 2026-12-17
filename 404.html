@@ -9,12 +9,16 @@
   // index.html. This stores the path that was actually requested and
   // bounces back to the site root, where index.html's own script picks
   // the stored path back up and restores it into the address bar.
-  var KNOWN_ROUTES = ['projects', 'about', 'resume', 'contact'];
-  var path = location.pathname.replace(/\/+$/, '');
-  var segments = path.split('/');
-  var last = segments[segments.length - 1];
-  if (KNOWN_ROUTES.indexOf(last) !== -1) segments.pop();
-  var base = segments.join('/') + '/';
+  var KNOWN_ROUTES = ['meridian', 'projects', 'about', 'resume', 'contact'];
+  var segments = location.pathname.split('/').filter(Boolean);
+
+  // the site root is everything before the first known route, so this
+  // also covers two-part pages like /projects/saddles and /meridian/look-1
+  var cut = 0;
+  for (var i = 0; i < segments.length; i++) {
+    if (KNOWN_ROUTES.indexOf(segments[i]) !== -1) { cut = i; break; }
+  }
+  var base = '/' + segments.slice(0, cut).map(function (s) { return s + '/'; }).join('');
 
   sessionStorage.redirect = location.pathname + location.search + location.hash;
   location.replace(base);

@@ -12,7 +12,8 @@
   /* ============================================
      FONT
      Monument Grotesk Mono is a licensed font and is
-     NOT loaded from a CDN. Drop the woff2 files next
+     NOT loaded from a CDN. Drop the font files (.woff2,
+     .woff, .otf or .ttf, named as below) next
      to this index.html and they'll be picked up
      automatically. Until the files are added, this
      falls back to a comparable system mono.
@@ -26,35 +27,50 @@
      ============================================ */
   @font-face {
     font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Thin.woff2') format('woff2');
+    src: url('MonumentGroteskMono-Thin.woff2') format('woff2'),
+         url('MonumentGroteskMono-Thin.woff') format('woff'),
+         url('MonumentGroteskMono-Thin.otf') format('opentype'),
+         url('MonumentGroteskMono-Thin.ttf') format('truetype');
     font-weight: 100;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Light.woff2') format('woff2');
+    src: url('MonumentGroteskMono-Light.woff2') format('woff2'),
+         url('MonumentGroteskMono-Light.woff') format('woff'),
+         url('MonumentGroteskMono-Light.otf') format('opentype'),
+         url('MonumentGroteskMono-Light.ttf') format('truetype');
     font-weight: 300;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Regular.woff2') format('woff2');
+    src: url('MonumentGroteskMono-Regular.woff2') format('woff2'),
+         url('MonumentGroteskMono-Regular.woff') format('woff'),
+         url('MonumentGroteskMono-Regular.otf') format('opentype'),
+         url('MonumentGroteskMono-Regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Bold.woff2') format('woff2');
+    src: url('MonumentGroteskMono-Bold.woff2') format('woff2'),
+         url('MonumentGroteskMono-Bold.woff') format('woff'),
+         url('MonumentGroteskMono-Bold.otf') format('opentype'),
+         url('MonumentGroteskMono-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'Monument Grotesk Mono';
-    src: url('MonumentGroteskMono-Italic.woff2') format('woff2');
+    src: url('MonumentGroteskMono-Italic.woff2') format('woff2'),
+         url('MonumentGroteskMono-Italic.woff') format('woff'),
+         url('MonumentGroteskMono-Italic.otf') format('opentype'),
+         url('MonumentGroteskMono-Italic.ttf') format('truetype');
     font-weight: 400;
     font-style: italic;
     font-display: swap;
@@ -116,12 +132,11 @@
   }
   .mega-name .word{
     display: block;
-    font-size: 54px;
+    font-size: var(--name-size, 48px); /* set by fitName() to fill the column */
     font-weight: var(--w-bold);
     text-transform: uppercase;
     letter-spacing: -0.01em;
-    overflow-wrap: break-word;
-    word-break: break-word;
+    white-space: nowrap; /* always two lines: COLLIN / STOCKMOE */
   }
 
   /* ============================================
@@ -564,11 +579,10 @@
   /* ============================================
      HOME PAGE (desktop): name + description pinned
      top-left in normal flow, directory centered via
-     absolute positioning. No photo on desktop.
+     absolute positioning, photo pinned top-right.
      DOM order is intro, photo, desc, directory —
      the same flat order mobile uses, just with the
-     photo hidden and the directory pulled out of
-     flow to the center.
+     photo and directory pulled out of flow.
      ============================================ */
   .home-page{
     display: none;
@@ -600,9 +614,13 @@
     margin: 0;
   }
 
-  /* photo — mobile only, hidden on desktop entirely */
+  /* photo — top right on desktop, opposite the name;
+     stacked under the name on mobile (see RESPONSIVE) */
   .home-photo-wrap{
-    display: none;
+    position: absolute;
+    top: var(--gutter);
+    right: var(--gutter);
+    width: 264px;
   }
   .home-photo-wrap img{
     width: 100%;
@@ -807,6 +825,7 @@
   .meridian-video{
     display: block;
     width: 100%;
+    aspect-ratio: 16 / 9;
     max-height: 82vh;
     background: var(--black);
     border: 1px solid var(--line);
@@ -1035,7 +1054,7 @@
       padding: var(--gutter);
     }
     .home-photo-wrap{
-      display: block;
+      position: static;
       max-width: 420px;
       width: 100%;
       margin: 0 auto 36px auto;
@@ -1249,16 +1268,23 @@
 
   // ---- MERIDIAN (senior studio collection) ----
   // FILES, all in the assets folder, names exactly as written:
-  //   assets/Threads Runway.mp4
-  //   assets/look 1.jpg ... assets/look 6.jpg
+  //   assets/Look 1.jpg ... assets/Look 6.jpg (capital L)
   // Look photos can be .jpg, .jpeg, .png or .webp.
   //
   // MORE PHOTOS ON A LOOK PAGE: upload them to assets, then list the
   // full file names in that look's "gallery", for example
-  //   gallery: ['look 1 collar.jpg', 'look 1 back.jpg']
+  //   gallery: ['Look 1 collar.jpg', 'Look 1 back.jpg']
+  //
+  // RUNWAY VIDEO: paste the YouTube link between the quotes on the
+  // "youtube" line below, for example
+  //   youtube: 'https://youtu.be/XXXXXXXXXXX',
+  // Any YouTube link works (watch, youtu.be, shorts). The video must be
+  // Public or Unlisted. If it was filmed vertically, change videoShape
+  // to '9 / 16'.
   const CAD = 'Gerber AccuMark and CLO3D';
   const MERIDIAN = {
-    video: 'assets/Threads Runway.mp4',
+    youtube: '',
+    videoShape: '16 / 9',
     date: 'Fall 2026',
     context: 'Senior Studio Collection, NC State University',
     synopsis: [
@@ -1274,7 +1300,7 @@
       {
         id: 'look-1',
         title: 'Look 1',
-        photo: 'look 1',
+        photo: 'Look 1',
         pieces: '1950s waxed canvas deck jacket / pleated wool trousers',
         gallery: [],
         garments: [
@@ -1307,7 +1333,7 @@
       {
         id: 'look-2',
         title: 'Look 2',
-        photo: 'look 2',
+        photo: 'Look 2',
         pieces: 'Pinstripe dress shirt / 1930s flared work pants',
         gallery: [],
         garments: [
@@ -1341,7 +1367,7 @@
       {
         id: 'look-3',
         title: 'Look 3',
-        photo: 'look 3',
+        photo: 'Look 3',
         pieces: 'Linen chore blazer / raw cone bootcut denim',
         gallery: [],
         garments: [
@@ -1372,7 +1398,7 @@
       {
         id: 'look-4',
         title: 'Look 4',
-        photo: 'look 4',
+        photo: 'Look 4',
         pieces: 'Asymmetrical cowl dress',
         gallery: [],
         garments: [
@@ -1393,7 +1419,7 @@
       {
         id: 'look-5',
         title: 'Look 5',
-        photo: 'look 5',
+        photo: 'Look 5',
         pieces: 'Heathered wool button vest / wool gabardine trouser with wrap skirt',
         gallery: [],
         garments: [
@@ -1420,7 +1446,7 @@
       {
         id: 'look-6',
         title: 'Look 6',
-        photo: 'look 6',
+        photo: 'Look 6',
         pieces: 'Princess-seamed duvetyne jacket / striped wool gabardine skirt',
         gallery: [],
         garments: [
@@ -1698,6 +1724,25 @@
   const center = document.getElementById('center-content');
   const rightcol = document.getElementById('rightcol');
 
+  // sizes the name so STOCKMOE fills the left column on one line, in
+  // whichever font has loaded. 248px = the 320px column, less its
+  // padding and room for a scrollbar. (Mobile sizes it in CSS.)
+  function fitName(){
+    const probe = document.createElement('h1');
+    probe.className = 'mega-name';
+    probe.style.cssText = 'position:absolute;visibility:hidden;width:max-content;';
+    probe.innerHTML = '<span class="word" style="font-size:100px">Stockmoe</span>';
+    document.body.appendChild(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    if(width) document.documentElement.style.setProperty('--name-size', Math.min(54, Math.floor(24800 / width * 10) / 10) + 'px');
+  }
+  fitName();
+  if(document.fonts){
+    document.fonts.ready.then(fitName);
+    document.fonts.addEventListener('loadingdone', fitName);
+  }
+
   const MEGA_NAME = '<span class="word">Collin</span><span class="word">Stockmoe</span>';
 
   // ---- RIGHT COLUMN (inner pages): About+Contact by default,
@@ -1835,6 +1880,14 @@
     });
   }
 
+  // turns MERIDIAN.youtube into an embedded player (nothing autoplays);
+  // until a link is added, shows a plain labelled frame
+  function runwayHTML(){
+    const match = MERIDIAN.youtube.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+    if(!match) return '<div class="media-missing video">runway video coming soon</div>';
+    return `<iframe class="meridian-video" style="aspect-ratio: ${MERIDIAN.videoShape}" src="https://www.youtube-nocookie.com/embed/${match[1]}?rel=0&playsinline=1" title="Meridian runway video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  }
+
   // ---- CENTER: Meridian overview (synopsis, runway video, looks, credits) ----
   function viewMeridian(){
     center.className = 'feed scroll-col';
@@ -1848,7 +1901,7 @@
 
       <section class="meridian-section">
         <h2 class="label">Runway</h2>
-        <video class="meridian-video" id="runwayVideo" src="${assetUrl(MERIDIAN.video)}" controls playsinline preload="metadata" aria-label="Meridian runway video"></video>
+        ${runwayHTML()}
       </section>
 
       <section class="meridian-section">
@@ -1876,10 +1929,6 @@
       </section>
     `;
     wireLookPhotos();
-    const video = document.getElementById('runwayVideo');
-    video.addEventListener('error', () => {
-      video.outerHTML = '<div class="media-missing video">runway video</div>';
-    });
   }
 
   // ---- CENTER: one look (photo, garment details, extra photos, prev/next) ----
