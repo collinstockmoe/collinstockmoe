@@ -76,11 +76,12 @@
   }
 
   .wrap{
-    display: none;
+    display: grid;
     grid-template-columns: var(--col-left) 1px 1fr 1px var(--col-right);
     height: 100vh;
   }
-  body:not(.is-home) .wrap{ display: grid; }
+  body.is-home .wrap{ grid-template-columns: var(--col-left) 1px minmax(0, 1.15fr) 0 minmax(0, 1fr); }
+  body.is-home #ruleRight{ visibility: hidden; }
   .wrap.no-right{
     grid-template-columns: var(--col-left) 1px 1fr;
   }
@@ -155,7 +156,7 @@
     font-size: 15px;
     font-weight: var(--w-regular);
     color: var(--gray);
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     letter-spacing: 0.01em;
   }
   nav.sitenav a:hover{ color: var(--black); }
@@ -187,79 +188,6 @@
     font-weight: var(--w-regular);
     color: var(--black);
     margin: 0 0 34px 0;
-  }
-
-  .feed-project{
-    margin-bottom: 64px;
-  }
-  .feed-project .strip{
-    width: 100%;
-    display: block;
-    border: 1px solid var(--line);
-    margin-bottom: 20px;
-    cursor: pointer;
-    background: #f4f4f4;
-    text-decoration: none;
-    color: inherit;
-  }
-  .feed-project .strip img{
-    width: 100%;
-    display: block;
-    filter: grayscale(15%);
-    transition: filter .2s ease;
-  }
-  .feed-project .strip:hover img{ filter: grayscale(0%); }
-  .feed-project .strip.no-image{
-    aspect-ratio: 16 / 7;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gray);
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .feed-project .meta-row{
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 40px;
-  }
-  .feed-project h3{
-    font-size: 30px;
-    font-weight: var(--w-bold);
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    margin: 0 0 6px 0;
-  }
-  .feed-project .year{
-    font-size: 12px;
-    color: var(--gray);
-    font-weight: var(--w-light);
-  }
-  .feed-project .desc p{
-    margin: 0 0 16px 0;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--gray);
-    font-weight: var(--w-light);
-  }
-  .feed-project .view-link{
-    font-size: 13px;
-    font-weight: var(--w-regular);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-    color: var(--black);
-    font-family: var(--mono);
-  }
-  .feed-project .view-link:hover{ color: var(--gray); }
-
-  @media (max-width: 760px){
-    .feed-project .meta-row{ grid-template-columns: 1fr; gap: 4px; }
   }
 
   .resume-block{ margin-bottom: 30px; }
@@ -503,28 +431,14 @@
     text-transform: lowercase;
   }
 
-  .home-page{
-    display: none;
-    position: relative;
-    height: 100vh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: var(--gutter);
-  }
-  body.is-home .home-page{ display: block; }
-
-  .home-intro,
-  .home-desc{
-    max-width: 320px;
-  }
+  .home-desc{ margin-bottom: 26px; }
   .home-desc .home-tagline{
     font-size: 13px;
     line-height: 1.6;
     color: var(--gray);
     font-weight: var(--w-light);
     text-transform: lowercase;
-    margin: 0 0 14px 0;
-    max-width: 34ch;
+    margin: 0 0 8px 0;
   }
   .home-desc .home-caption{
     font-size: 11px;
@@ -533,49 +447,15 @@
     margin: 0;
   }
 
-  .home-photo-wrap{
-    position: absolute;
-    top: var(--gutter);
-    right: var(--gutter);
-    width: 264px;
-  }
-  .home-photo-wrap img{
-    width: 100%;
-    aspect-ratio: 648 / 710;
-    object-fit: cover;
-    filter: grayscale(100%);
-    border: 1px solid var(--line);
-    display: block;
-  }
-
-  .home-directory-wrap{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-  nav.home-nav{
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  nav.home-nav a{
-    font-size: 26px;
-    font-weight: var(--w-regular);
-    color: var(--gray);
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    width: fit-content;
-  }
-  nav.home-nav a:hover{ color: var(--black); }
-  nav.home-nav a.current{
-    color: var(--black);
-    font-weight: var(--w-bold);
-  }
-
-  .back-to-top{
+  .back-to-top,
+  .menu-toggle,
+  .project-thumb,
+  .pdf-hint{
     display: none;
+  }
+  .mega-name a{
+    color: inherit;
+    text-decoration: none;
   }
 
   .pdf-pages{
@@ -586,7 +466,6 @@
   }
   .pdf-page-slot{
     width: 100%;
-    min-height: 200px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -604,15 +483,6 @@
   }
   .pdf-status-inline a{ color: var(--black); }
 
-  .nav-projects-row{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-  .nav-projects-row a{
-    margin-bottom: 0;
-  }
   .nav-toggle{
     background: none;
     border: none;
@@ -643,7 +513,7 @@
   .nav-sublist{
     display: none;
     flex-direction: column;
-    margin: -10px 0 20px 0;
+    margin: 12px 0 4px 0;
     padding-left: 16px;
     border-left: 1px solid #eaeaea;
   }
@@ -654,7 +524,7 @@
     font-weight: var(--w-light);
     color: var(--gray);
     text-decoration: none;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     letter-spacing: 0.01em;
   }
   .nav-sublist a:hover{ color: var(--black); }
@@ -663,12 +533,10 @@
     font-weight: var(--w-regular);
   }
 
-  nav.home-nav a.nav-feature,
   nav.sitenav a.nav-feature{
     color: var(--black);
     font-weight: var(--w-bold);
   }
-  nav.home-nav a.nav-feature:hover,
   nav.sitenav a.nav-feature:hover{ color: var(--gray); }
   .nav-feature-sub{
     display: block;
@@ -680,8 +548,265 @@
     text-transform: lowercase;
     color: var(--gray);
   }
-  .nav-feature-block .nav-projects-row{ align-items: flex-start; }
-  .nav-feature-block .nav-toggle{ margin-top: 6px; }
+
+  .project-section{ margin-bottom: 34px; }
+  .project-section:last-child{ margin-bottom: 0; }
+  .project-section h2.label{ margin-bottom: 14px; }
+  .project-item{ margin-bottom: 14px; }
+  .project-row{
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .project-row a{
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    text-decoration: none;
+    color: var(--black);
+    font-weight: var(--w-regular);
+    line-height: 1.35;
+  }
+  .project-row a:hover,
+  .project-row a:hover .project-year{ color: var(--gray); }
+  .project-row a.current,
+  .project-row a.featured{ font-weight: var(--w-bold); }
+  .project-year{
+    flex-shrink: 0;
+    color: var(--gray);
+    font-weight: var(--w-light);
+  }
+  .project-work{
+    display: block;
+    margin-top: 3px;
+    line-height: 1.45;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    text-transform: lowercase;
+  }
+  .project-row .nav-toggle{
+    position: absolute;
+    top: 50%;
+    right: -22px;
+    margin-top: -7px;
+  }
+
+  @media (min-width: 1081px){
+    body:not(.is-home) .headshot{
+      aspect-ratio: 264 / 190;
+      object-position: center 24%;
+      margin-bottom: 18px;
+    }
+    body:not(.is-home) nav.sitenav{
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 18px;
+    }
+    body:not(.is-home) nav.sitenav a{ margin-bottom: 6px; }
+    body:not(.is-home) nav.sitenav a.nav-feature{ flex: 0 0 100%; }
+  }
+
+  .side-projects{
+    margin-top: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .side-projects .project-section{ margin-bottom: 18px; }
+  .side-projects .project-section h2.label{ margin-bottom: 8px; }
+  .side-projects .project-item{ margin-bottom: 9px; }
+  .side-projects .project-row a{ font-size: 13px; text-transform: lowercase; }
+  .side-projects .project-year{ font-size: 11px; }
+  .side-projects .project-work{ font-size: 11px; }
+
+  .home-list{ padding: 8px 28px 28px 20px; }
+  .home-list .project-section{ margin-bottom: 44px; }
+  .home-list .project-item{ margin-bottom: 18px; }
+  .home-list .project-row a{
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .home-list .project-year{ font-size: 13px; }
+  .home-list .project-work{ font-size: 12.5px; }
+
+  body.is-home .rightcol{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .home-preview{
+    width: 100%;
+    margin: 0;
+  }
+  .home-preview a{
+    display: block;
+    text-decoration: none;
+  }
+  .home-preview img{
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+  }
+  .home-preview figcaption{
+    margin-top: 12px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: lowercase;
+  }
+
+  .timeline-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .timeline-head .page-label{ margin-bottom: 24px; }
+  .timeline-sort,
+  .timeline-open{
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: var(--w-regular);
+    line-height: 1.4;
+    color: var(--black);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    text-transform: lowercase;
+    cursor: pointer;
+  }
+  .timeline-sort{ padding: 4px 12px 9px 12px; }
+  .timeline-open{
+    display: inline-block;
+    padding: 5px 14px 10px 14px;
+  }
+  .timeline-sort:hover,
+  .timeline-open:hover{
+    background: var(--black);
+    color: var(--paper);
+  }
+  .timeline{
+    --rail: 50%;
+    position: relative;
+    padding: 4px 0 40px 0;
+  }
+  .timeline-line,
+  .timeline-progress{
+    position: absolute;
+    top: 0;
+    left: var(--rail);
+    width: 1px;
+    margin-left: -0.5px;
+  }
+  .timeline-line{
+    bottom: 0;
+    background: #dcdcdc;
+  }
+  .timeline-progress{
+    height: 0;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--black);
+  }
+  .timeline-date{
+    position: relative;
+    width: fit-content;
+    margin: 0 auto 30px auto;
+    padding: 4px 14px 9px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+  .timeline-item{
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: center;
+    margin-bottom: 56px;
+    opacity: 0.2;
+    transform: translateY(22px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .timeline-item.seen{
+    opacity: 1;
+    transform: none;
+  }
+  .timeline-item::before{
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: var(--rail);
+    width: 13px;
+    height: 13px;
+    margin: -6.5px 0 0 -6.5px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    transition: background .3s ease;
+  }
+  .timeline-item.passed::before{ background: var(--black); }
+  .timeline-item.flip .timeline-photo{ order: 2; }
+  .timeline-item.flip .timeline-text{ text-align: right; }
+  .timeline-photo{
+    display: block;
+    border: 1px solid var(--line);
+    background: #f4f4f4;
+  }
+  .timeline-photo img{
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%);
+    transition: filter .3s ease;
+  }
+  .timeline-item:hover .timeline-photo img,
+  .timeline-item.passed .timeline-photo img{ filter: none; }
+  .timeline-text h3{
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 0 0 6px 0;
+  }
+  .timeline-text .project-work{
+    font-size: 12px;
+    color: var(--black);
+    margin: 0 0 10px 0;
+  }
+  .timeline-text p{
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--gray);
+    margin: 0 0 16px 0;
+  }
+  @media (max-width: 1280px){
+    .timeline{ --rail: 7px; }
+    .timeline-date{ margin-left: 0; }
+    .timeline-item{
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      padding-left: 34px;
+    }
+    .timeline-item::before{ top: 14px; }
+    .timeline-item.flip .timeline-photo{ order: 0; }
+    .timeline-item.flip .timeline-text{ text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .timeline-item{
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 
   .meridian-title{
     font-weight: var(--w-bold);
@@ -890,9 +1015,8 @@
     .look-patterns .about-section{ grid-template-columns: 1fr; gap: 12px; }
   }
   @media (max-width: 1080px){
-    nav.home-nav a.nav-feature{ text-align: center; }
-    .bio nav.sitenav .nav-feature-block{ flex: 0 0 100%; }
-    .nav-feature-block .nav-projects-row{ margin-bottom: 0; }
+    .bio nav.sitenav a.nav-feature{ flex: 0 0 100%; }
+    .side-projects{ display: none; }
   }
   @media (max-width: 760px){
     .look-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
@@ -902,8 +1026,9 @@
 
   @media (max-width: 1080px){
     html, body{ overflow: auto; height: auto; }
-    body:not(.is-home) .wrap,
-    body:not(.is-home) .wrap.no-right{
+    .wrap,
+    body.is-home .wrap,
+    .wrap.no-right{
       grid-template-columns: 1fr;
       height: auto;
     }
@@ -924,10 +1049,6 @@
       flex-direction: column;
       gap: 2px;
     }
-    .nav-toggle,
-    .nav-sublist{
-      display: none !important;
-    }
 
     .mega-name{
       width: fit-content;
@@ -936,40 +1057,24 @@
     }
     .mega-name .word{ font-size: clamp(40px, 13vw, 84px); }
 
-    body.is-home .home-page{
+    body.is-home .bio .headshot{
       display: block;
-      height: auto;
-      overflow: visible;
-      padding: var(--gutter);
-    }
-    .home-photo-wrap{
-      position: static;
       max-width: 420px;
-      width: 100%;
-      margin: 0 auto 36px auto;
+      margin: 0 auto 30px auto;
     }
     .home-desc{
       text-align: center;
-      margin: 0 auto 44px auto;
       max-width: 340px;
+      margin: 0 auto 24px auto;
     }
-    .home-desc .home-tagline,
-    .home-desc .home-caption{
-      margin-left: auto;
-      margin-right: auto;
+    body.is-home .bio nav.sitenav{
+      justify-content: center;
+      text-align: center;
     }
-    .home-directory-wrap{
-      position: static;
-      top: auto;
-      left: auto;
-      transform: none;
-    }
-    nav.home-nav{
-      align-items: center;
-    }
-    nav.home-nav a{
-      width: auto;
-    }
+    body.is-home #ruleRight,
+    body.is-home #rightcol{ display: none; }
+    .home-list{ padding: 4px 0 20px 0; }
+    .home-list .project-row a{ font-size: 17px; }
 
     .bio nav.sitenav{
       margin-top: 14px;
@@ -997,9 +1102,6 @@
       margin: 0 0 40px 0;
     }
 
-    .feed-project .meta-row{
-      grid-template-columns: 1fr;
-    }
     .back-to-top{
       display: block;
       width: 100%;
@@ -1016,7 +1118,6 @@
       cursor: pointer;
     }
     .back-to-top:hover{ background: var(--black); color: var(--paper); }
-    body.is-home .back-to-top{ display: none; }
   }
 
   @media (max-width: 480px){
@@ -1024,18 +1125,239 @@
     body{ font-size: 12.5px; }
   }
 
+  @media (hover: none){
+    .timeline-sort:hover{
+      background: var(--paper);
+      color: var(--black);
+    }
+  }
+
+  @media (max-width: 1080px){
+    :root{ --gray: #666666; }
+    html{
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body{ overflow: visible; }
+    .wrap,
+    body.is-home .wrap,
+    .wrap.no-right{ display: block; }
+    a, button{ -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08); }
+
+    body:not(.is-home) #ruleLeft{ display: none; }
+    body:not(.is-home) .bio{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--gutter);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    body:not(.is-home) .mega-name{ margin: 0; }
+    body:not(.is-home) .mega-name a{
+      display: flex;
+      gap: 0.28em;
+      align-items: center;
+      height: 54px;
+    }
+    body:not(.is-home) .mega-name .word{
+      font-size: 20px;
+      top: -0.12em;
+    }
+    body:not(.is-home) .menu-toggle{
+      display: block;
+      height: 54px;
+      margin-right: -12px;
+      padding: 0 12px 5px 12px;
+      border: none;
+      background: none;
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--black);
+      cursor: pointer;
+    }
+    body:not(.is-home) .bio nav.sitenav,
+    body:not(.is-home) .side-projects{ display: none; }
+
+    body.menu-open{ overflow: hidden; }
+    body.menu-open:not(.is-home) .bio{
+      position: fixed;
+      inset: 0;
+      align-content: flex-start;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: 48px;
+      border-bottom: none;
+    }
+    body.menu-open .bio nav.sitenav{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 20px;
+      flex: 0 0 100%;
+      margin: 0;
+      padding: 14px 0 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    body.menu-open .bio nav.sitenav a{
+      font-size: 18px;
+      padding: 7px 0;
+    }
+    body.menu-open .bio nav.sitenav a.nav-feature{ grid-column: 1 / -1; }
+    body.menu-open .side-projects{
+      display: block;
+      flex: 0 0 100%;
+      margin: 0;
+    }
+    .side-projects .project-section{ margin-bottom: 26px; }
+    .side-projects .project-item{ margin-bottom: 14px; }
+    .side-projects .project-row a{ font-size: 16px; }
+    .side-projects .project-year,
+    .side-projects .project-work{ font-size: 13px; }
+    .nav-feature-sub{ font-size: 12px; }
+
+    body.is-home .bio .headshot{ max-width: 300px; margin-bottom: 22px; }
+    .home-desc .home-tagline{ font-size: 15px; }
+    .home-desc .home-caption{ font-size: 13px; }
+    body.is-home .bio nav.sitenav{ gap: 4px 18px; }
+    body.is-home .bio nav.sitenav a{ font-size: 16px; padding: 6px 0; }
+
+    .home-list{ max-width: 620px; margin: 0 auto; }
+    .home-list .project-section{ margin-bottom: 34px; }
+    .home-list .project-item{
+      position: relative;
+      min-height: 92px;
+      margin-bottom: 16px;
+      padding-left: 108px;
+    }
+    .home-list .project-thumb{
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 92px;
+      height: 92px;
+      border: 1px solid var(--line);
+    }
+    .home-list .project-thumb img{
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .home-list .project-row a{ font-size: 17px; gap: 12px; line-height: 1.25; }
+    .home-list .project-work{ font-size: 14px; }
+    .project-row .nav-toggle{
+      position: relative;
+      top: auto;
+      right: auto;
+      margin: 0 -8px 0 0;
+    }
+    .nav-toggle::after{
+      content: '';
+      position: absolute;
+      inset: -12px -8px -12px -12px;
+    }
+    .nav-sublist a{ font-size: 15px; padding: 5px 0; margin-bottom: 2px; }
+    .nav-sublist.open{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .feed{ padding-top: 26px; }
+    .page-label{ margin-bottom: 24px; }
+    .page-label.meridian-title{ margin-bottom: 2px; }
+    h2.label,
+    .contact-page-label{ font-size: 13px; }
+    .about-blurb,
+    .about-section p,
+    .project-overview,
+    .meridian-synopsis p,
+    .look-patterns .about-section p{
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .about-section .sec-label,
+    .look-garment h3{ font-size: 13.5px; }
+    .stat-list .stat,
+    .look-patterns .stat{
+      flex-direction: row;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .stat-list .stat-label,
+    .look-patterns .stat-label{ width: 108px; }
+    .resume-block .org{ font-size: 15px; line-height: 1.45; }
+    .resume-block .sub{ font-size: 13.5px; line-height: 1.5; margin-top: 2px; }
+    .resume-block li,
+    .look-garment li{ font-size: 15px; line-height: 1.5; margin-bottom: 7px; }
+    .resume-block .entry{ margin-bottom: 24px; }
+    .meridian-sub{ font-size: 14px; }
+    .meridian-synopsis,
+    .meridian-section{ margin-bottom: 40px; }
+    .look-card .look-pieces{ font-size: 13.5px; }
+    .credits li{ font-size: 14.5px; margin-bottom: 6px; }
+    .look-hero .look-date{ font-size: 14px; }
+    .look-back,
+    .look-pager a{ font-size: 15px; padding: 8px 0; }
+    .look-back{ display: block; margin-bottom: 8px; }
+    body.is-home .mega-name{ margin-bottom: 28px; }
+
+    .timeline-sort{ font-size: 13px; }
+    .timeline-date{ font-size: 13.5px; }
+    .timeline-text .project-work{ font-size: 14px; }
+    .timeline-text p{ font-size: 15px; line-height: 1.55; }
+    .timeline-open{ font-size: 15px; padding: 9px 18px 14px 18px; }
+    .timeline-item{ margin-bottom: 46px; }
+
+    .contact-form{ max-width: none; }
+    .contact-form label{ font-size: 13px; gap: 2px; }
+    .contact-form input,
+    .contact-form textarea{ font-size: 16px; border-radius: 0; }
+    .contact-form textarea{ height: 150px; }
+    .contact-form .form-submit{ font-size: 14px; padding: 10px 26px 15px 26px; }
+    .form-status{ font-size: 14px; }
+
+    .pdf-hint{
+      display: block;
+      margin: 0 0 12px 0;
+      font-size: 13.5px;
+      color: var(--gray);
+    }
+    .project-info{ margin-bottom: 24px; padding-bottom: 22px; }
+    .pdf-pages{ gap: 12px; }
+
+    .rightcol .about-brief,
+    .rightcol .hr{ display: none; }
+    body[data-page="contact"] #rightcol,
+    body[data-page="contact"] #ruleRight{ display: none; }
+    .contact-block a.email,
+    .contact-block a.social{ font-size: 16px; padding: 6px 0; margin: 0; }
+    .back-to-top{
+      width: calc(100% - 2 * var(--gutter));
+      margin: 12px var(--gutter) 28px var(--gutter);
+      padding: 9px 15px 14px 15px;
+      font-size: 13px;
+    }
+  }
+
+  @media (min-width: 620px) and (max-width: 1080px){
+    .feed > *{ max-width: 720px; margin-left: auto; margin-right: auto; }
+    .look-hero{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
+    .look-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+
 </style>
 </head>
 <body>
-
-<div class="home-page" id="homePage">
-  <div class="home-intro" id="homeIntro"></div>
-  <div class="home-photo-wrap" id="homePhotoWrap"></div>
-  <div class="home-desc" id="homeDesc"></div>
-  <div class="home-directory-wrap">
-    <div class="home-directory" id="homeDirectory"></div>
-  </div>
-</div>
 
 <div class="wrap" id="wrap">
   <aside class="scroll-col" id="leftcol"></aside>
@@ -1063,48 +1385,58 @@
       id: 'saddles',
       title: 'Saddles',
       year: '2025',
-      category: 'Product Development',
+      category: 'Garments &amp; Construction',
+      work: 'Full product development: concept, merchandising, grading, technical design',
       blurb: 'Technical design, grading, and marker-making for a patchwork canvas shacket, built as a complete Men\u2019s Big &amp; Tall (XL to 5XL) size run.',
       date: 'Fall 2025',
       context: 'Coursework for FTM 318 (Fashion Development Processes)',
       overview: 'A semester-long product development project focused on designing, patternmaking, and manufacturing a fully graded size run (XL to 5XL) of a Western-inspired canvas shacket for an imagined brand, Saddles. Serving as Technical Designer, the focus was on translating original sketches into production-ready patterns, applying extended size grade rules, building efficient production markers, and executing the physical assembly.',
-      cover: 'assets/saddles-preview.png',
+      cover: 'assets/saddles-preview.jpg',
+      ratio: '1200 / 396',
+      thumb: 'object-position: 2% center',
       pdf: 'projects/saddles.pdf'
     },
     {
       id: 'dress-trousers',
       title: 'Dress Trousers',
       year: '2025',
-      category: 'Product Development',
+      category: 'Garments &amp; Construction',
+      work: 'Patternmaking &amp; construction',
       blurb: 'A fully handmade pair of dress trousers, drafted over three fit iterations to refine rise, seat drape, and waist suppression.',
       date: 'Fall 2025',
       context: 'Independent / Personal Design Project',
       overview: 'A self-directed technical patternmaking and tailoring exploration focused on drafting and constructing a custom pair of wide-leg, high-waisted dress trousers from an 85/15 wool-poly gabardine. The project documents a multi-draft fit-refinement process, testing seat balance, rise geometry, and waist suppression across three iterations before executing final construction details like double welt back pockets, side-slash pockets, and hand-finished trims.',
-      cover: 'assets/dress-trousers-preview.png',
+      cover: 'assets/dress-trousers-preview.jpg',
+      ratio: '1200 / 626',
       pdf: 'projects/dress-trousers.pdf'
     },
     {
       id: 'modern-americana',
       title: 'Modern Americana',
       year: '2025',
-      category: 'Computer Aided Design',
+      category: 'Design',
+      work: 'CAD for apparel: Illustrator, Gerber AccuMark',
       blurb: 'A digitally developed menswear capsule rooted in Westernwear tradition, carried from mood board through Gerber AccuMark patterns and CLO3D virtual fitting.',
       date: 'Spring 2025',
       context: 'Computer-Aided Design (CAD) Final Project Portfolio',
       overview: 'A digitally developed menswear capsule rooted in Westernwear traditions, reinterpreted through contemporary fit, proportion, and construction. The project documents a full digital CAD workflow, from initial visual concepts and mood boards to technical flats, Gerber AccuMark pattern drafting, model editing, and 3D virtual fitting simulations in CLO3D.',
-      cover: 'assets/modern-americana-preview.png',
+      cover: 'assets/modern-americana-preview.jpg',
+      ratio: '1200 / 721',
       pdf: 'projects/modern-americana.pdf'
     },
     {
       id: 'universal-design',
       title: 'Universal Design Trousers',
       year: '2025',
-      category: 'Product Development',
+      category: 'Garments &amp; Construction',
+      work: 'Patternmaking',
       blurb: 'A trouser patterned around NC State\u2019s Principles of Universal Design, with an adjustable back belt tab built in for a more accommodating fit.',
       date: 'Spring 2025',
       context: 'Coursework for FTM 315',
       overview: 'A technical patternmaking and garment construction project guided by NC State\u2019s Principles of Universal Design. Drawing inspiration from vintage M-65 field pants and U.S. Navy trousers, the design incorporates a high rise, generous ease, an adjustable button-tab waistband, and high-capacity military pockets to maximize accessibility, comfort, and functionality without compromising silhouette.',
-      cover: 'assets/universal-design-preview.png',
+      cover: 'assets/universal-design-preview.jpg',
+      ratio: '1200 / 677',
+      thumb: 'object-fit: contain; background: #f4f1ec',
       pdf: 'projects/universal-design.pdf'
     },
     {
@@ -1112,11 +1444,14 @@
       title: 'Atelier Terre',
       year: '2026',
       category: 'Marketing',
+      work: 'Marketing &amp; new product development',
       blurb: 'A sustainable luxury handbag brand pitch built around plant-based leather alternatives, covering market viability, sourcing, and financial strategy.',
       date: 'Spring 2026',
       context: 'Entrepreneurship Venture Presentation &amp; Feasibility Paper',
       overview: 'A comprehensive business plan and product pitch for Atelier Terre, a sustainably crafted luxury handbag brand utilizing plant-based leather alternatives including cactus, pineapple leaf fiber, and mycelium. The project establishes complete market viability, financial strategy, and sourcing frameworks. Personal responsibilities centered on sourcing and market research: identifying bio-based textile suppliers, evaluating material trade-offs, and building supply chain logistics alongside target consumer analysis.',
-      cover: 'assets/atelier-terre-preview.png',
+      cover: 'assets/atelier-terre-preview.jpg',
+      ratio: '1200 / 674',
+      thumb: 'object-fit: contain; background: #f4f3ee',
       pdf: 'projects/atelier-terre.pdf',
       paper: 'projects/atelier-terre-paper.docx'
     },
@@ -1125,11 +1460,14 @@
       title: 'Allen Edmonds Brand Recommendation',
       year: '2025',
       category: 'Marketing',
+      work: 'Marketing &amp; brand strategy',
       blurb: 'A brand and SWOT analysis exploring how Allen Edmonds can deepen relevance with Generation X through personalization, retail experience, and strategic partnerships.',
       date: 'Spring 2025',
       context: 'Brand Strategy &amp; Market Analysis Presentation',
       overview: 'A strategic group analysis evaluating Allen Edmonds\u2019 market positioning and opportunities to drive growth among Generation X consumers. The proposal outlines actionable brand initiatives, including accessory-driven customization, a consumer-led \u201cBring It Back\u201d archival footwear release campaign, expansion into women\u2019s footwear, and experiential in-store \u201cCustom Labs.\u201d',
-      cover: 'assets/allen-edmonds-preview.png',
+      cover: 'assets/allen-edmonds-preview.jpg',
+      ratio: '1200 / 676',
+      thumb: 'object-position: 92% center',
       pdf: 'projects/allen-edmonds.pdf'
     }
   ];
@@ -1395,6 +1733,25 @@
     ]
   };
 
+  const PROJECT_SECTIONS = ['Garments &amp; Construction', 'Design', 'Marketing'];
+
+  const ALL_PROJECTS = [
+    {
+      id: 'meridian',
+      route: 'meridian',
+      title: 'Meridian',
+      year: '2026',
+      date: 'Fall 2026',
+      category: 'Garments &amp; Construction',
+      work: 'Senior studio collection',
+      blurb: 'A six-look ready-to-wear collection shown at NC State\u2019s Threads senior runway show. Awarded Best in Show: Ready-to-Wear.',
+      cover: 'assets/meridian-preview.jpg',
+      ratio: '1200 / 1194',
+      featured: true
+    },
+    ...PROJECTS.map(p => ({ ...p, route: 'projects/' + p.id }))
+  ];
+
   const TOP_ROUTES = ['meridian', 'projects', 'about', 'resume', 'contact'];
   const PROJECT_IDS = PROJECTS.map(p => p.id);
   const LOOK_IDS = MERIDIAN.looks.map(l => l.id);
@@ -1481,6 +1838,7 @@
       <p class="page-label">${p.title.replace(/&amp;/g, '&')}</p>
       ${infoHTML}
       ${paperHTML}
+      <p class="pdf-hint">tap any page to open it full size</p>
       <div class="pdf-pages" id="pdfPages"></div>
     `;
     const pagesEl = document.getElementById('pdfPages');
@@ -1496,9 +1854,17 @@
       const doc = await pdfjsLib.getDocument(pdfUrl).promise;
       if(token !== pdfDetailToken) return;
 
+      const first = (await doc.getPage(1)).getViewport({ scale: 1 });
+      if(token !== pdfDetailToken) return;
+
       pagesEl.innerHTML = '';
       for(let i = 1; i <= doc.numPages; i++){
-        const slot = document.createElement('div');
+        const slot = document.createElement('a');
+        slot.href = `${pdfUrl}#page=${i}`;
+        slot.target = '_blank';
+        slot.rel = 'noopener';
+        slot.setAttribute('aria-label', `Open page ${i} full size`);
+        slot.style.aspectRatio = `${first.width} / ${first.height}`;
         slot.className = 'pdf-page-slot';
         slot.dataset.pageNum = String(i);
         pagesEl.appendChild(slot);
@@ -1526,7 +1892,8 @@
       if(token !== pdfDetailToken) return;
       const width = slot.clientWidth || center.clientWidth || 800;
       const base = page.getViewport({ scale: 1 });
-      const scale = width / base.width;
+      const density = Math.min(window.devicePixelRatio || 1, width < 600 ? 3 : 2);
+      const scale = width / base.width * density;
       const viewport = page.getViewport({ scale });
 
       const canvas = document.createElement('canvas');
@@ -1555,62 +1922,64 @@
     { route: 'contact', label: 'contact' }
   ];
 
-  let projectsNavOpen = false;
-  let meridianNavOpen = false;
+  let looksOpen = false;
+  let timelineNewestFirst = true;
 
-  function buildNav(currentRoute, opts){
-    opts = opts || {};
-    const inProjectsArea = currentRoute === 'projects' || currentRoute.startsWith('projects/');
-    const inMeridian = currentRoute === 'meridian' || currentRoute.startsWith('meridian/');
-
-    return NAV_LINKS.map(l => {
-      if(l.feature){
-        const cls = `nav-feature${inMeridian ? ' current' : ''}`;
-        if(!opts.projectsDropdown){
-          return `<a href="${routeHref(l.route)}" data-route="${l.route}" class="${cls}">${l.label}<span class="nav-feature-sub">senior studio collection</span></a>`;
-        }
-        const lookLinks = MERIDIAN.looks.map(look => {
-          const lookRoute = 'meridian/' + look.id;
-          return `<a href="${routeHref(lookRoute)}" data-route="${lookRoute}"${currentRoute === lookRoute ? ' class="current"' : ''}>${look.title.toLowerCase()}</a>`;
-        }).join('');
-        return `
-          <div class="nav-feature-block">
-            <div class="nav-projects-row">
-              <a href="${routeHref(l.route)}" data-route="${l.route}" class="${cls}">${l.label}<span class="nav-feature-sub">senior studio collection</span></a>
-              <button type="button" class="nav-toggle${meridianNavOpen ? ' open' : ''}" id="navMeridianToggle" aria-label="Toggle look list"></button>
-            </div>
-            <div class="nav-sublist${meridianNavOpen ? ' open' : ''}">${lookLinks}</div>
-          </div>
-        `;
-      }
-
-      const isCurrent = l.route === 'projects' ? inProjectsArea : l.route === currentRoute;
-      const link = `<a href="${routeHref(l.route)}" data-route="${l.route}"${isCurrent ? ' class="current"' : ''}>${l.label}</a>`;
-
-      if(l.route !== 'projects' || !opts.projectsDropdown){
-        return link;
-      }
-
-      const subLinks = PROJECTS.map(p => {
-        const projRoute = 'projects/' + p.id;
-        const projCurrent = currentRoute === projRoute;
-        return `<a href="${routeHref(projRoute)}" data-route="${projRoute}"${projCurrent ? ' class="current"' : ''}>${p.title.replace(/&amp;/g, '&')}</a>`;
-      }).join('');
-
-      return `
-        <div class="nav-projects-row">
-          ${link}
-          <button type="button" class="nav-toggle${projectsNavOpen ? ' open' : ''}" id="navProjectsToggle" aria-label="Toggle project list"></button>
-        </div>
-        <div class="nav-sublist${projectsNavOpen ? ' open' : ''}" id="navSublist">${subLinks}</div>
-      `;
-    }).join('');
+  function navLink(route, currentRoute, label, cls){
+    const classes = [cls, route === currentRoute ? 'current' : ''].filter(Boolean).join(' ');
+    return `<a href="${routeHref(route)}" data-route="${route}"${classes ? ` class="${classes}"` : ''}>${label}</a>`;
   }
 
-  const homeIntro = document.getElementById('homeIntro');
-  const homeDesc = document.getElementById('homeDesc');
-  const homePhotoWrap = document.getElementById('homePhotoWrap');
-  const homeDirectory = document.getElementById('homeDirectory');
+  function buildNav(currentRoute){
+    const top = currentRoute.split('/')[0];
+    return NAV_LINKS.map(l => l.feature
+      ? navLink(l.route, top, `${l.label}<span class="nav-feature-sub">senior studio collection</span>`, 'nav-feature')
+      : navLink(l.route, top, l.label)
+    ).join('');
+  }
+
+  function projectListHTML(currentRoute){
+    return PROJECT_SECTIONS.map(section => `
+      <section class="project-section">
+        <h2 class="label">${section}</h2>
+        ${ALL_PROJECTS.filter(p => p.category === section).map(p => `
+          <div class="project-item" data-project="${p.id}">
+            <a class="project-thumb" href="${routeHref(p.route)}" data-route="${p.route}" tabindex="-1" aria-hidden="true"><img src="${assetUrl(p.cover)}" alt="" loading="lazy"${p.thumb ? ` style="${p.thumb}"` : ''}></a>
+            <div class="project-row">
+              ${navLink(p.route, currentRoute, `<span>${p.title}</span><span class="project-year">${p.year}</span>`, p.featured ? 'featured' : '')}
+              ${p.featured ? `<button type="button" class="nav-toggle${looksOpen ? ' open' : ''}" aria-label="Show looks" aria-expanded="${looksOpen}"></button>` : ''}
+            </div>
+            <span class="project-work">${p.work}</span>
+            ${p.featured ? `<div class="nav-sublist${looksOpen ? ' open' : ''}">${MERIDIAN.looks.map(look => navLink('meridian/' + look.id, currentRoute, look.title.toLowerCase())).join('')}</div>` : ''}
+          </div>
+        `).join('')}
+      </section>
+    `).join('');
+  }
+
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    const button = document.getElementById('menuToggle');
+    button.textContent = open ? 'close' : 'menu';
+    button.setAttribute('aria-expanded', open);
+    leftcol.scrollTop = 0;
+  }
+  document.addEventListener('click', (e) => {
+    if(e.target.closest('#menuToggle')) setMenu(!document.body.classList.contains('menu-open'));
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    const toggle = e.target.closest('.nav-toggle');
+    if(!toggle) return;
+    looksOpen = !looksOpen;
+    toggle.classList.toggle('open', looksOpen);
+    toggle.setAttribute('aria-expanded', looksOpen);
+    toggle.closest('.project-item').querySelector('.nav-sublist').classList.toggle('open', looksOpen);
+  });
+
   const wrap = document.getElementById('wrap');
   const leftcol = document.getElementById('leftcol');
   const center = document.getElementById('center-content');
@@ -1654,83 +2023,103 @@
     `;
   }
 
-  function renderHome(){
-    homeIntro.innerHTML = `<h1 class="mega-name">${MEGA_NAME}</h1>`;
-    homeDesc.innerHTML = `
-      <p class="home-tagline">fashion &amp; textile management, concentrating in product development &amp; management at nc state university.</p>
-      <p class="home-caption">raleigh, nc</p>
-    `;
-    homePhotoWrap.innerHTML = `<img src="${assetUrl('assets/headshot.png')}" alt="Portrait of Collin Stockmoe">`;
-    homeDirectory.innerHTML = `<nav class="home-nav">${buildNav('')}</nav>`;
-  }
-
-  function renderLeftInner(currentRoute){
+  function renderLeft(currentRoute){
     leftcol.className = 'bio scroll-col';
     leftcol.innerHTML = `
-      <h1 class="mega-name">${MEGA_NAME}</h1>
+      <h1 class="mega-name"><a href="${routeHref('')}" data-route="">${MEGA_NAME}</a></h1>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false">menu</button>
       <img class="headshot" src="${assetUrl('assets/headshot.png')}" alt="Portrait of Collin Stockmoe">
-      <nav class="sitenav" id="sitenav">${buildNav(currentRoute, { projectsDropdown: true })}</nav>
+      ${currentRoute === '' ? `
+      <div class="home-desc">
+        <p class="home-tagline">fashion &amp; textile management, concentrating in product development &amp; management at nc state university.</p>
+        <p class="home-caption">raleigh, nc</p>
+      </div>` : ''}
+      <nav class="sitenav">${buildNav(currentRoute)}</nav>
+      ${currentRoute === '' ? '' : `<div class="side-projects">${projectListHTML(currentRoute)}</div>`}
     `;
-    const toggleBtn = document.getElementById('navProjectsToggle');
-    if(toggleBtn){
-      toggleBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        projectsNavOpen = !projectsNavOpen;
-        renderLeftInner(currentRoute);
-      });
-    }
-    document.getElementById('navMeridianToggle').addEventListener('click', () => {
-      meridianNavOpen = !meridianNavOpen;
-      renderLeftInner(currentRoute);
+  }
+
+  function showPreview(id){
+    const p = ALL_PROJECTS.find(x => x.id === id);
+    rightcol.innerHTML = `
+      <figure class="home-preview">
+        <a href="${routeHref(p.route)}" data-route="${p.route}"><img src="${assetUrl(p.cover)}" alt="${p.title}"></a>
+        <figcaption>${p.title}, ${p.date}</figcaption>
+      </figure>
+    `;
+  }
+
+  function viewHome(){
+    center.className = 'feed scroll-col';
+    center.innerHTML = `<div class="home-list">${projectListHTML('')}</div>`;
+    showPreview('meridian');
+    ALL_PROJECTS.forEach(p => { new Image().src = assetUrl(p.cover); });
+    center.querySelectorAll('.project-item').forEach(item => {
+      const show = () => showPreview(item.dataset.project);
+      item.addEventListener('mouseenter', show);
+      item.addEventListener('focusin', show);
     });
   }
 
-  function projectCardHTML(p){
-    const href = routeHref('projects/' + p.id);
-    return `
-      <a class="strip${p.cover ? '' : ' no-image'}" href="${href}" data-route="projects/${p.id}">
-        ${p.cover ? `<img src="${assetUrl(p.cover)}" alt="${p.title}">` : 'view project'}
-      </a>
-      <div class="meta-row">
-        <div>
-          <h3>${p.title}</h3>
-          <span class="year">${p.year}</span>
-        </div>
-        <div class="desc">
-          <p>${p.blurb}</p>
-          <a class="view-link" href="${href}" data-route="projects/${p.id}">view the project &rarr;</a>
-        </div>
-      </div>
-    `;
+  function dateValue(date){
+    const [season, year] = date.split(' ');
+    return Number(year) + (season === 'Fall' ? 0.5 : 0);
   }
 
   function viewProjects(){
+    const entries = [...ALL_PROJECTS].sort((a, b) => dateValue(b.date) - dateValue(a.date));
+    if(!timelineNewestFirst) entries.reverse();
+
     center.className = 'feed scroll-col';
-    center.innerHTML = '<p class="page-label">Design &amp; Production</p><div id="feedList"></div>';
-    const list = document.getElementById('feedList');
-
-    PROJECTS.filter(p => p.category !== 'Marketing').forEach(p => {
-      const block = document.createElement('div');
-      block.className = 'feed-project';
-      block.innerHTML = projectCardHTML(p);
-      list.appendChild(block);
+    center.innerHTML = `
+      <div class="timeline-head">
+        <p class="page-label">Projects</p>
+        <button type="button" class="timeline-sort" id="timelineSort">${timelineNewestFirst ? 'start from oldest' : 'start from newest'}</button>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-progress" id="timelineProgress"></div>
+        ${entries.map((p, i) => `
+          ${i === 0 || entries[i - 1].date !== p.date ? `<div class="timeline-date">${p.date}</div>` : ''}
+          <article class="timeline-item${i % 2 ? ' flip' : ''}">
+            <a class="timeline-photo" href="${routeHref(p.route)}" data-route="${p.route}"><img src="${assetUrl(p.cover)}" alt="${p.title}" style="aspect-ratio: ${p.ratio}"></a>
+            <div class="timeline-text">
+              <h3>${p.title}</h3>
+              <span class="project-work">${p.work}</span>
+              <p>${p.blurb}</p>
+              <a class="timeline-open" href="${routeHref(p.route)}" data-route="${p.route}">open ${p.featured ? 'collection' : 'project'} &rarr;</a>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('timelineSort').addEventListener('click', () => {
+      timelineNewestFirst = !timelineNewestFirst;
+      viewProjects();
+      center.scrollTop = 0;
     });
-
-    const marketing = PROJECTS.filter(p => p.category === 'Marketing');
-    if(marketing.length){
-      const catHeading = document.createElement('p');
-      catHeading.className = 'page-label';
-      catHeading.textContent = 'Business & Marketing';
-      list.appendChild(catHeading);
-
-      marketing.forEach(p => {
-        const block = document.createElement('div');
-        block.className = 'feed-project';
-        block.innerHTML = projectCardHTML(p);
-        list.appendChild(block);
-      });
-    }
+    center.querySelectorAll('.timeline-photo img').forEach(img => img.addEventListener('load', updateTimeline));
+    updateTimeline();
   }
+
+  function updateTimeline(){
+    const timeline = document.getElementById('timeline');
+    if(!timeline) return;
+    const box = timeline.getBoundingClientRect();
+    const scroller = center.scrollHeight > center.clientHeight + 1 ? center : document.documentElement;
+    const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4;
+    const reach = atEnd ? box.bottom : window.innerHeight * 0.6;
+    document.getElementById('timelineProgress').style.height = Math.min(Math.max(reach - box.top, 0), box.height) + 'px';
+    timeline.querySelectorAll('.timeline-item').forEach(item => {
+      const r = item.getBoundingClientRect();
+      const dot = window.innerWidth > 1280 ? r.top + r.height / 2 : r.top + 14;
+      if(r.top < window.innerHeight * 0.92) item.classList.add('seen');
+      item.classList.toggle('passed', dot <= reach);
+    });
+  }
+  center.addEventListener('scroll', updateTimeline, { passive: true });
+  window.addEventListener('scroll', updateTimeline, { passive: true });
+  window.addEventListener('resize', updateTimeline);
 
   const LOOK_PHOTO_TYPES = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
   const lookPhotoFound = {};
@@ -2017,7 +2406,14 @@
     'contact': 'collin stockmoe - contact'
   };
 
-  function route(){
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const scrollMemory = {};
+  let shownPath = location.pathname;
+
+  function route(event){
+    const goingBack = event && event.type === 'popstate';
+    scrollMemory[shownPath] = [center.scrollTop, window.scrollY];
+    shownPath = location.pathname;
     const current = currentRouteFromPath();
     const isProjectDetail = current.startsWith('projects/');
     const isLook = current.startsWith('meridian/');
@@ -2034,13 +2430,15 @@
       document.title = PAGE_TITLES[current] || PAGE_TITLES[''];
     }
 
-    if(!current || !(INNER_ROUTES[current] || isProjectDetail || isLook)){
-      document.body.classList.add('is-home');
-      renderHome();
-    } else {
-      document.body.classList.remove('is-home');
-      renderLeftInner(current);
+    document.body.classList.remove('menu-open');
+    document.body.classList.toggle('is-home', !current);
+    document.body.dataset.page = current.split('/')[0] || 'home';
+    wrap.classList.toggle('no-right', isProjectDetail);
+    renderLeft(current);
 
+    if(!current){
+      viewHome();
+    } else {
       if(isProjectDetail){
         viewProjectDetail(current.slice('projects/'.length));
       } else if(isLook){
@@ -2048,22 +2446,16 @@
       } else {
         INNER_ROUTES[current]();
       }
-
-      if(isProjectDetail){
-        wrap.classList.add('no-right');
-      } else {
-        wrap.classList.remove('no-right');
-        renderRight(current);
-      }
-
-      center.scrollTop = 0;
+      if(!isProjectDetail) renderRight(current);
     }
-    window.scrollTo(0, 0);
-
+    const [columnTop, pageTop] = (goingBack && scrollMemory[shownPath]) || [0, 0];
     requestAnimationFrame(() => {
       document.body.style.display = 'none';
       void document.body.offsetHeight;
       document.body.style.display = '';
+      center.scrollTop = columnTop;
+      window.scrollTo(0, pageTop);
+      updateTimeline();
     });
   }
 
