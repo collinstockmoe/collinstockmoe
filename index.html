@@ -830,6 +830,15 @@
     color: var(--gray);
     text-transform: lowercase;
   }
+  .section-title{
+    margin: 0 0 14px 0;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: var(--w-regular);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--black);
+  }
   .meridian-synopsis{
     max-width: 68ch;
     margin: 0 0 48px 0;
@@ -2296,11 +2305,13 @@
       </section>
 
       <div class="meridian-synopsis">
+        <h2 class="section-title">Collection Synopsis</h2>
         ${MERIDIAN.synopsis.map(p => `<p>${p}</p>`).join('')}
         <p class="meridian-award">${MERIDIAN.award}</p>
       </div>
 
       <section class="meridian-section">
+        <h2 class="section-title">Explore the Collection</h2>
         <h2 class="label">Looks</h2>
         <div class="look-grid">
           ${MERIDIAN.looks.map(look => `
