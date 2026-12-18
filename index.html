@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>collin stockmoe</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: 'Monument Grotesk Mono';
+    src: url('/MonumentGrotesk-Mono.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root{
+    --mono: 'Monument Grotesk Mono', ui-monospace, 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Consolas, Menlo, monospace;
+    --w-thin: 100;
+    --w-light: 300;
+    --w-regular: 400;
+    --w-bold: 700;
+    --black: #111111;
+    --line: #111111;
+    --gray: #8a8a8a;
+    --paper: #ffffff;
+    --col-left: 320px;
+    --col-right: 300px;
+    --gutter: 28px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--black);
+    font-family: var(--mono);
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body{
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: var(--w-light);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{
+    color: var(--black);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: var(--w-light);
+  }
+  a:hover{ color: var(--gray); }
+
+  strong, b{ font-weight: var(--w-bold); }
+
+  .mega-name{
+    margin: 0 0 26px 0;
+    line-height: 0.9;
+  }
+  .mega-name .word{
+    display: block;
+    font-size: var(--name-size, 48px);
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    position: relative;
+    top: -0.22em;
+  }
+
+  .wrap{
+    display: grid;
+    grid-template-columns: var(--col-left) 1px 1fr 1px var(--col-right);
+    height: 100vh;
+  }
+  body.is-home .wrap{ grid-template-columns: var(--col-left) 1px minmax(0, 1.15fr) 0 minmax(0, 1fr); }
+  body.is-home #ruleRight{ visibility: hidden; }
+  .rule-v{
+    background: var(--line);
+    width: 1px;
+    height: 100vh;
+  }
+
+  .scroll-col{
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+  }
+  .scroll-col::-webkit-scrollbar{ width: 6px; }
+  .scroll-col::-webkit-scrollbar-thumb{ background: #dcdcdc; }
+  .scroll-col::-webkit-scrollbar-track{ background: transparent; }
+
+  .bio{
+    padding: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .headshot{
+    width: 100%;
+    aspect-ratio: 648 / 710;
+    object-fit: cover;
+    filter: grayscale(100%);
+    display: block;
+    border: 1px solid var(--line);
+    margin-bottom: 26px;
+  }
+
+  .hr{
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 20px 0;
+  }
+
+  .contact-block a.email{
+    display: block;
+    text-decoration: none;
+    color: var(--gray);
+    margin-bottom: 10px;
+  }
+  .contact-block a.email:hover{ color: var(--black); }
+  .contact-block a.social{
+    display: block;
+    margin-bottom: 4px;
+    text-decoration: none;
+    color: var(--black);
+    font-weight: var(--w-regular);
+  }
+  .contact-block a.social:hover{ color: var(--gray); }
+
+  nav.sitenav{
+    margin-top: 6px;
+  }
+  nav.sitenav a{
+    display: block;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: var(--w-regular);
+    color: var(--gray);
+    margin-bottom: 10px;
+    letter-spacing: 0.01em;
+  }
+  nav.sitenav a:hover{ color: var(--black); }
+  nav.sitenav a.current{
+    color: var(--black);
+    font-weight: var(--w-bold);
+  }
+
+  h2.label{
+    font-size: 11px;
+    font-weight: var(--w-regular);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin: 0 0 10px 0;
+  }
+
+  .feed{
+    padding: var(--gutter);
+    min-height: 100%;
+  }
+
+  .page-label{
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 22px;
+    font-weight: var(--w-regular);
+    color: var(--black);
+    margin: 0 0 34px 0;
+  }
+
+  .resume-block{ margin-bottom: 30px; }
+  .resume-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    max-width: 760px;
+  }
+  .resume-head .page-label{ margin-bottom: 30px; }
+  .resume-block{ max-width: 760px; }
+  .resume-profile{
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    max-width: 68ch;
+  }
+  .resume-skills .stat-label{ width: 19ch; flex-shrink: 0; }
+  .resume-block .entry{
+    margin-bottom: 18px;
+  }
+  .resume-block .org{
+    font-style: italic;
+    font-weight: var(--w-regular);
+    color: var(--black);
+    display: block;
+  }
+  .resume-block .sub{ display: block; color: var(--gray); font-size: 12px; margin-bottom: 6px; }
+  .resume-block ul{
+    margin: 6px 0 0 0;
+    padding-left: 16px;
+  }
+  .resume-block li,
+  .look-garment li{
+    list-style: none;
+    position: relative;
+  }
+  .resume-block li::before,
+  .look-garment li::before{
+    content: '\2022';
+    position: absolute;
+    left: -14px;
+  }
+  .resume-block li{
+    margin-bottom: 4px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--gray);
+    font-weight: var(--w-light);
+  }
+
+  .about-mobile-photo{
+    display: none;
+  }
+
+  .about-top{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+    max-width: 900px;
+    margin: 0 0 50px 0;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #eaeaea;
+  }
+  .about-blurb{
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    margin: 0;
+    max-width: 46ch;
+  }
+  .stat-list{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stat-list .stat{
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+  }
+  .stat-list .stat-label{
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    font-weight: var(--w-regular);
+    flex-shrink: 0;
+  }
+  .stat-list .stat-label::after{
+    content: ' :';
+  }
+  .stat-list .stat-value{
+    color: var(--gray);
+    font-weight: var(--w-light);
+  }
+
+  .project-info{
+    max-width: 640px;
+    margin: 0 0 40px 0;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #eaeaea;
+  }
+  .project-overview{
+    margin: 18px 0 0 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    max-width: 68ch;
+  }
+  .pdf-paper-link{
+    margin: 0 0 36px 0;
+  }
+  .pdf-paper-link a{
+    font-size: 14px;
+    font-weight: var(--w-regular);
+    color: var(--black);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pdf-paper-link a:hover{ color: var(--gray); }
+
+  .about-sections{
+    max-width: 900px;
+  }
+  .about-section{
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 30px;
+    padding-top: 26px;
+    border-top: 1px solid #eaeaea;
+    margin-bottom: 26px;
+  }
+  .about-section:first-child{
+    border-top: none;
+    padding-top: 0;
+  }
+  .about-section .sec-label{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: var(--w-regular);
+    color: var(--black);
+    line-height: 1.5;
+  }
+  .about-section .sec-label .num{
+    color: var(--gray);
+  }
+  .about-section p{
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  @media (max-width: 760px){
+    .about-top{
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .about-section{
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+
+  .contact-form{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 460px;
+    margin-bottom: 44px;
+  }
+  .contact-form label{
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    font-weight: var(--w-regular);
+  }
+  .contact-form input,
+  .contact-form textarea{
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--black);
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    padding: 8px 0;
+    outline: none;
+    resize: vertical;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus{
+    border-bottom-color: var(--gray);
+  }
+  .contact-form .form-submit{
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 11px 24px;
+    background: var(--black);
+    color: var(--paper);
+    border: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+  .contact-form .form-submit:hover{ background: var(--gray); }
+  .contact-form .form-submit:disabled{ background: var(--gray); cursor: default; }
+  .form-status{
+    font-size: 12px;
+    color: var(--gray);
+    margin: -8px 0 0 0;
+  }
+
+  .contact-page-label{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    font-weight: var(--w-regular);
+    margin: 0 0 14px 0;
+  }
+  .contact-page a{
+    display: block;
+    font-size: 18px;
+    font-weight: var(--w-regular);
+    color: var(--black);
+    margin-bottom: 12px;
+    text-decoration: none;
+  }
+  .contact-page a:hover{ color: var(--gray); }
+
+  .rightcol{
+    padding: var(--gutter);
+    min-height: 100%;
+  }
+  .rightcol .about-brief{
+    margin-bottom: 30px;
+  }
+  .rightcol .about-brief p{
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    text-transform: lowercase;
+  }
+
+  .home-desc{ margin-bottom: 26px; }
+  .home-desc .home-tagline{
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    text-transform: lowercase;
+    margin: 0 0 8px 0;
+  }
+  .home-desc .home-caption{
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    margin: 0;
+  }
+
+  .back-to-top,
+  .menu-toggle,
+  .project-thumb,
+  .pdf-hint{
+    display: none;
+  }
+  .mega-name a{
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pdf-pages{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 900px;
+  }
+  .pdf-page-slot{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f4f4;
+    border: 1px solid var(--line);
+  }
+  .pdf-page-slot canvas{
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pdf-status-inline{
+    font-size: 13px;
+    color: var(--gray);
+  }
+  .pdf-status-inline a{ color: var(--black); }
+
+  .nav-toggle{
+    background: none;
+    border: none;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .nav-toggle::before{
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 5px;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--gray);
+    border-bottom: 1.5px solid var(--gray);
+    transform: rotate(45deg);
+    transition: transform .15s ease, top .15s ease;
+  }
+  .nav-toggle:hover::before{ border-color: var(--black); }
+  .nav-toggle.open::before{
+    top: 9px;
+    transform: rotate(225deg);
+  }
+  .nav-sublist{
+    display: none;
+    flex-direction: column;
+    margin: 12px 0 4px 0;
+    padding-left: 16px;
+    border-left: 1px solid #eaeaea;
+  }
+  .nav-sublist.open{ display: flex; }
+  .nav-sublist a{
+    display: block;
+    font-size: 12.5px;
+    font-weight: var(--w-light);
+    color: var(--gray);
+    text-decoration: none;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .nav-sublist a:hover{ color: var(--black); }
+  .nav-sublist a.current{
+    color: var(--black);
+    font-weight: var(--w-regular);
+  }
+
+  nav.sitenav a.nav-feature{
+    color: var(--black);
+    font-weight: var(--w-bold);
+  }
+  nav.sitenav a.nav-feature:hover{ color: var(--gray); }
+  .nav-feature-sub{
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: var(--w-light);
+    letter-spacing: 0.01em;
+    text-transform: lowercase;
+    color: var(--gray);
+  }
+
+  .project-section{ margin-bottom: 34px; }
+  .project-section:last-child{ margin-bottom: 0; }
+  .project-section h2.label{ margin-bottom: 14px; }
+  .project-item{ margin-bottom: 14px; }
+  .project-row{
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .project-row a{
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    text-decoration: none;
+    color: var(--black);
+    font-weight: var(--w-regular);
+    line-height: 1.35;
+  }
+  .project-row a:hover,
+  .project-row a:hover .project-year{ color: var(--gray); }
+  .project-row a.current,
+  .project-row a.featured{ font-weight: var(--w-bold); }
+  .project-year{
+    flex-shrink: 0;
+    color: var(--gray);
+    font-weight: var(--w-light);
+  }
+  .project-work{
+    display: block;
+    margin-top: 3px;
+    line-height: 1.45;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    text-transform: lowercase;
+  }
+  .project-row .nav-toggle{
+    position: absolute;
+    top: 50%;
+    right: -22px;
+    margin-top: -7px;
+  }
+
+  .nav-row{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .nav-row .nav-toggle{ margin-top: 4px; }
+  body:not(.is-home) nav.sitenav > a,
+  .nav-group{ margin-bottom: 20px; }
+  nav.sitenav .nav-row a{ margin-bottom: 0; }
+  nav.sitenav .nav-sublist a{
+    font-size: 12.5px;
+    font-weight: var(--w-light);
+    margin-bottom: 8px;
+  }
+  nav.sitenav .nav-sublist a.current{ font-weight: var(--w-bold); }
+  .nav-sublist-label{
+    margin: 10px 0 6px 0;
+    font-size: 10.5px;
+    color: #a3a3a3;
+    text-transform: lowercase;
+  }
+  .nav-sublist-label:first-child{ margin-top: 0; }
+
+  @media (min-width: 1081px){
+    .side-projects{ display: none; }
+  }
+
+  .side-projects{
+    margin-top: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .side-projects .project-section{ margin-bottom: 18px; }
+  .side-projects .project-section h2.label{ margin-bottom: 8px; }
+  .side-projects .project-item{ margin-bottom: 9px; }
+  .side-projects .project-row a{ font-size: 13px; text-transform: lowercase; }
+  .side-projects .project-year{ font-size: 11px; }
+  .side-projects .project-work{ font-size: 11px; }
+
+  .home-list{ padding: 8px 28px 28px 20px; }
+  .home-list .project-section{ margin-bottom: 44px; }
+  .home-list .project-item{ margin-bottom: 18px; }
+  .home-list .project-row a{
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .home-list .project-year{ font-size: 13px; }
+  .home-list .project-work{ font-size: 12.5px; }
+
+  body.is-home .rightcol{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .home-preview{
+    width: 100%;
+    margin: 0;
+  }
+  .home-preview a{
+    display: block;
+    text-decoration: none;
+  }
+  .home-preview img{
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+  }
+  .home-preview figcaption{
+    margin-top: 12px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: lowercase;
+  }
+
+  .timeline-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .timeline-head .page-label{ margin-bottom: 24px; }
+  .timeline-sort,
+  .timeline-open{
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: var(--w-regular);
+    line-height: 1.4;
+    color: var(--black);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    text-transform: lowercase;
+    cursor: pointer;
+  }
+  .timeline-sort{ padding: 4px 12px 9px 12px; }
+  .timeline-open{
+    display: inline-block;
+    padding: 5px 14px 10px 14px;
+  }
+  .timeline-sort:hover,
+  .timeline-open:hover{
+    background: var(--black);
+    color: var(--paper);
+  }
+  .timeline{
+    --rail: 50%;
+    position: relative;
+    padding: 4px 0 40px 0;
+  }
+  .timeline-line,
+  .timeline-progress{
+    position: absolute;
+    top: 0;
+    left: var(--rail);
+    width: 1px;
+    margin-left: -0.5px;
+  }
+  .timeline-line{
+    bottom: 0;
+    background: #dcdcdc;
+  }
+  .timeline-progress{
+    height: 0;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--black);
+  }
+  .timeline-date{
+    position: relative;
+    width: fit-content;
+    margin: 0 auto 30px auto;
+    padding: 4px 14px 9px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+  .timeline-item{
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: center;
+    margin-bottom: 56px;
+    opacity: 0.2;
+    transform: translateY(22px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .timeline-item.seen{
+    opacity: 1;
+    transform: none;
+  }
+  .timeline-item::before{
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: var(--rail);
+    width: 13px;
+    height: 13px;
+    margin: -6.5px 0 0 -6.5px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    transition: background .3s ease;
+  }
+  .timeline-item.passed::before{ background: var(--black); }
+  .timeline-item.flip .timeline-photo{ order: 2; }
+  .timeline-item.flip .timeline-text{ text-align: right; }
+  .timeline-photo{
+    display: block;
+    border: 1px solid var(--line);
+    background: #f4f4f4;
+  }
+  .timeline-photo img{
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%);
+    transition: filter .3s ease;
+  }
+  .timeline-item:hover .timeline-photo img,
+  .timeline-item.passed .timeline-photo img{ filter: none; }
+  .timeline-category{
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--gray);
+    text-transform: lowercase;
+  }
+  .timeline-text h3{
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 0 0 6px 0;
+  }
+  .timeline-text .project-work{
+    font-size: 12px;
+    color: var(--black);
+    margin: 0 0 10px 0;
+  }
+  .timeline-text p{
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--gray);
+    margin: 0 0 16px 0;
+  }
+  @media (max-width: 1280px){
+    .timeline{ --rail: 7px; }
+    .timeline-date{ margin-left: 0; }
+    .timeline-item{
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      padding-left: 34px;
+    }
+    .timeline-item::before{ top: 14px; }
+    .timeline-item.flip .timeline-photo{ order: 0; }
+    .timeline-item.flip .timeline-text{ text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .timeline-item{
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .meridian-title{
+    font-weight: var(--w-bold);
+    margin-bottom: 4px;
+  }
+  .meridian-sub{
+    margin: 0 0 20px 0;
+    font-size: 13px;
+    color: var(--gray);
+    text-transform: lowercase;
+  }
+  .section-title{
+    margin: 0 0 14px 0;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: var(--w-regular);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--black);
+  }
+  .meridian-synopsis{
+    max-width: 68ch;
+    margin: 0 0 48px 0;
+  }
+  .meridian-synopsis p{
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--gray);
+    font-weight: var(--w-light);
+    margin: 0 0 18px 0;
+  }
+  .meridian-synopsis p.meridian-award{
+    color: var(--black);
+    font-weight: var(--w-bold);
+    margin-top: 24px;
+  }
+  .meridian-section{ margin-bottom: 56px; }
+  .meridian-video{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 82vh;
+    background: var(--black);
+    border: 1px solid var(--line);
+  }
+  .media-missing{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f4f4;
+    border: 1px solid var(--line);
+    color: var(--gray);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .media-missing.video{ aspect-ratio: 16 / 9; }
+
+  .moodboard{
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 120px;
+    margin: 0 0 32px 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-family: var(--mono);
+    cursor: pointer;
+    transition: height .45s ease;
+  }
+  .moodboard[hidden]{ display: none; }
+  .moodboard img{
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: auto;
+    transform: translateY(-50%);
+  }
+  .moodboard span{
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 2px 10px 6px 10px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--black);
+    font-size: 11.5px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+  .moodboard:hover span{
+    background: var(--black);
+    color: var(--paper);
+  }
+  .look-grid{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 18px;
+  }
+  .look-card{
+    display: block;
+    text-decoration: none;
+    color: var(--black);
+  }
+  .look-frame{
+    display: block;
+    border: 1px solid var(--line);
+    background: #f4f4f4;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .look-frame img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(15%);
+    transition: filter .2s ease;
+  }
+  .look-card:hover .look-frame img{ filter: grayscale(0%); }
+  .look-frame .media-missing{ height: 100%; border: none; }
+  .look-card .look-name{
+    display: block;
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-bottom: 5px;
+  }
+  .look-card .look-pieces{
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--gray);
+    text-transform: lowercase;
+  }
+
+  .credits{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding-top: 26px;
+    border-top: 1px solid #eaeaea;
+  }
+  .credits ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .credits li{
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--gray);
+    margin-bottom: 4px;
+  }
+
+  .look-back{
+    display: inline-block;
+    margin-bottom: 22px;
+    font-size: 13px;
+    font-weight: var(--w-regular);
+  }
+  .look-hero{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+    max-width: 900px;
+    margin-bottom: 48px;
+  }
+  .look-figure{
+    position: sticky;
+    top: var(--gutter);
+    margin: 0;
+  }
+  .look-figure .look-frame{ margin-bottom: 0; }
+  .look-figure figcaption{
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--gray);
+    text-transform: lowercase;
+  }
+  .look-hero .look-frame img{ filter: none; }
+  .look-hero h2.look-title{
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: -8px 0 4px 0;
+  }
+  .look-hero .look-date{
+    margin: 0 0 24px 0;
+    font-size: 12.5px;
+    color: var(--gray);
+    text-transform: lowercase;
+  }
+  .look-garment{ margin-bottom: 26px; }
+  .look-garment:last-child{ margin-bottom: 0; }
+  .look-garment h3{
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: var(--w-regular);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 10px 0;
+  }
+  .look-garment h3 .num{ color: var(--gray); }
+  .look-garment ul{
+    margin: 0;
+    padding-left: 16px;
+  }
+  .look-garment li{
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--gray);
+    margin-bottom: 4px;
+  }
+  .look-patterns{ max-width: 900px; }
+  .look-patterns > h2.label{ margin-bottom: 22px; }
+  .look-patterns .stat{ font-size: 12.5px; }
+  .look-patterns .stat-label{ width: 13ch; }
+  .look-patterns .about-section p{ margin-top: 18px; }
+  .look-gallery{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 900px;
+    margin-top: 44px;
+  }
+  .look-gallery img{
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+  }
+  .look-pager{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 900px;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .look-pager a{
+    font-weight: var(--w-regular);
+    text-decoration: none;
+    text-transform: lowercase;
+  }
+
+  @media (min-width: 1081px) and (max-width: 1280px){
+    .look-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .look-hero{ grid-template-columns: 1fr; }
+    .look-figure{ position: static; }
+    .look-patterns .about-section{ grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 1080px){
+    .bio nav.sitenav a.nav-feature{ flex: 0 0 100%; }
+    .side-projects{ display: none; }
+  }
+  @media (max-width: 760px){
+    .look-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
+    .look-hero{ grid-template-columns: 1fr; gap: 22px; }
+    .look-figure{ position: static; }
+  }
+
+  @media (max-width: 1080px){
+    html, body{ overflow: auto; height: auto; }
+    .wrap,
+    body.is-home .wrap{
+      grid-template-columns: 1fr;
+      height: auto;
+    }
+    .rule-v{
+      width: 100%;
+      height: 1px;
+    }
+    .scroll-col{
+      height: auto;
+      overflow: visible;
+    }
+    .bio,
+    .feed,
+    .rightcol{
+      min-height: auto;
+    }
+    .stat-list .stat{
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mega-name{
+      width: fit-content;
+      margin: 0 auto 20px auto;
+      text-align: left;
+    }
+    .mega-name .word{ font-size: clamp(40px, 13vw, 84px); }
+
+    body.is-home .bio .headshot{
+      display: block;
+      max-width: 420px;
+      margin: 0 auto 30px auto;
+    }
+    .home-desc{
+      text-align: center;
+      max-width: 340px;
+      margin: 0 auto 24px auto;
+    }
+    body.is-home .bio nav.sitenav{
+      justify-content: center;
+      text-align: center;
+    }
+    body.is-home #ruleRight,
+    body.is-home #rightcol{ display: none; }
+    .home-list{ padding: 4px 0 20px 0; }
+    .home-list .project-row a{ font-size: 17px; }
+
+    .bio nav.sitenav{
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    .bio nav.sitenav a{
+      display: inline-block;
+      margin-bottom: 0;
+    }
+
+    .bio .headshot{
+      display: none;
+    }
+
+    .about-mobile-photo{
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 648 / 710;
+      object-fit: cover;
+      filter: grayscale(100%);
+      border: 1px solid var(--line);
+      margin: 0 0 40px 0;
+    }
+
+    .back-to-top{
+      display: block;
+      width: 100%;
+      margin: 50px 0 24px 0;
+      padding: 15px;
+      text-align: center;
+      background: none;
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--black);
+      cursor: pointer;
+    }
+    .back-to-top:hover{ background: var(--black); color: var(--paper); }
+  }
+
+  @media (max-width: 480px){
+    :root{ --gutter: 18px; }
+    body{ font-size: 12.5px; }
+  }
+
+  @media (hover: none){
+    .timeline-sort:hover{
+      background: var(--paper);
+      color: var(--black);
+    }
+  }
+
+  @media (max-width: 1080px){
+    :root{ --gray: #666666; }
+    html{
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body{ overflow: visible; }
+    .wrap,
+    body.is-home .wrap{ display: block; }
+    a, button{ -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08); }
+
+    body:not(.is-home) #ruleLeft{ display: none; }
+    body:not(.is-home) .bio{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--gutter);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    body:not(.is-home) .mega-name{ margin: 0; }
+    body:not(.is-home) .mega-name a{
+      display: flex;
+      gap: 0.28em;
+      align-items: center;
+      height: 54px;
+    }
+    body:not(.is-home) .mega-name .word{
+      font-size: 20px;
+      top: -0.12em;
+    }
+    body:not(.is-home) .menu-toggle{
+      display: block;
+      height: 54px;
+      margin-right: -12px;
+      padding: 0 12px 5px 12px;
+      border: none;
+      background: none;
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--black);
+      cursor: pointer;
+    }
+    body:not(.is-home) .bio nav.sitenav,
+    body:not(.is-home) .side-projects{ display: none; }
+
+    body.menu-open{ overflow: hidden; }
+    body.menu-open:not(.is-home) .bio{
+      position: fixed;
+      inset: 0;
+      align-content: flex-start;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: 48px;
+      border-bottom: none;
+    }
+    body.menu-open .bio nav.sitenav{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 20px;
+      flex: 0 0 100%;
+      margin: 0;
+      padding: 14px 0 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    body.menu-open .bio nav.sitenav a{
+      font-size: 18px;
+      padding: 7px 0;
+    }
+    body.menu-open .bio nav.sitenav .nav-group-feature{ grid-column: 1 / -1; }
+    .sitenav .nav-toggle,
+    .sitenav .nav-sublist{ display: none !important; }
+    .nav-group,
+    body:not(.is-home) nav.sitenav > a{ margin-bottom: 0; }
+    body.menu-open .side-projects{
+      display: block;
+      flex: 0 0 100%;
+      margin: 0;
+    }
+    .side-projects .project-section{ margin-bottom: 26px; }
+    .side-projects .project-item{ margin-bottom: 14px; }
+    .side-projects .project-row a{ font-size: 16px; }
+    .side-projects .project-year,
+    .side-projects .project-work{ font-size: 13px; }
+    .nav-feature-sub{ font-size: 12px; }
+
+    body.is-home .bio .headshot{ max-width: 300px; margin-bottom: 22px; }
+    .home-desc .home-tagline{ font-size: 15px; }
+    .home-desc .home-caption{ font-size: 13px; }
+    body.is-home .bio nav.sitenav{ gap: 4px 18px; }
+    body.is-home .bio nav.sitenav a{ font-size: 16px; padding: 6px 0; }
+
+    .home-list{ max-width: 620px; margin: 0 auto; }
+    .home-list .project-section{ margin-bottom: 34px; }
+    .home-list .project-item{
+      position: relative;
+      min-height: 92px;
+      margin-bottom: 16px;
+      padding-left: 108px;
+    }
+    .home-list .project-thumb{
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 92px;
+      height: 92px;
+      border: 1px solid var(--line);
+    }
+    .home-list .project-thumb img{
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .home-list .project-row a{ font-size: 17px; gap: 12px; line-height: 1.25; }
+    .home-list .project-work{ font-size: 14px; }
+    .project-row .nav-toggle{
+      position: relative;
+      top: auto;
+      right: auto;
+      margin: 0 -8px 0 0;
+    }
+    .nav-toggle::after{
+      content: '';
+      position: absolute;
+      inset: -12px -8px -12px -12px;
+    }
+    .nav-sublist a{ font-size: 15px; padding: 5px 0; margin-bottom: 2px; }
+    .nav-sublist.open{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .feed{ padding-top: 26px; }
+    .page-label{ margin-bottom: 24px; }
+    .page-label.meridian-title{ margin-bottom: 2px; }
+    h2.label,
+    .contact-page-label{ font-size: 13px; }
+    .about-blurb,
+    .about-section p,
+    .project-overview,
+    .meridian-synopsis p,
+    .look-patterns .about-section p{
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .about-section .sec-label,
+    .look-garment h3{ font-size: 13.5px; }
+    .stat-list .stat,
+    .look-patterns .stat{
+      flex-direction: row;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .stat-list .stat-label,
+    .look-patterns .stat-label{ width: 108px; }
+    .resume-block .org{ font-size: 15px; line-height: 1.45; }
+    .resume-block .sub{ font-size: 13.5px; line-height: 1.5; margin-top: 2px; }
+    .resume-block li,
+    .look-garment li{ font-size: 15px; line-height: 1.5; margin-bottom: 7px; }
+    .resume-block .entry{ margin-bottom: 24px; }
+    .resume-profile{ font-size: 15.5px; line-height: 1.65; }
+    .resume-head .page-label{ margin-bottom: 24px; }
+    .resume-skills .stat{ flex-direction: column; gap: 2px; }
+    .resume-skills .stat-label{ width: auto; }
+    .meridian-sub{ font-size: 14px; }
+    .moodboard{ height: 96px; margin-bottom: 26px; }
+    .moodboard span{ font-size: 13px; }
+    .meridian-synopsis,
+    .meridian-section{ margin-bottom: 40px; }
+    .look-card .look-pieces{ font-size: 13.5px; }
+    .credits li{ font-size: 14.5px; margin-bottom: 6px; }
+    .look-hero .look-date,
+    .look-figure figcaption{ font-size: 14px; }
+    .look-back,
+    .look-pager a{ font-size: 15px; padding: 8px 0; }
+    .look-back{ display: block; margin-bottom: 8px; }
+    body.is-home .mega-name{ margin-bottom: 28px; }
+
+    .timeline-sort{ font-size: 13px; }
+    .timeline-date{ font-size: 13.5px; }
+    .timeline-category{ font-size: 13.5px; }
+    .timeline-text .project-work{ font-size: 14px; }
+    .timeline-text p{ font-size: 15px; line-height: 1.55; }
+    .timeline-open{ font-size: 15px; padding: 9px 18px 14px 18px; }
+    .timeline-item{ margin-bottom: 46px; }
+
+    .contact-form{ max-width: none; }
+    .contact-form label{ font-size: 13px; gap: 2px; }
+    .contact-form input,
+    .contact-form textarea{ font-size: 16px; border-radius: 0; }
+    .contact-form textarea{ height: 150px; }
+    .contact-form .form-submit{ font-size: 14px; padding: 10px 26px 15px 26px; }
+    .form-status{ font-size: 14px; }
+
+    .pdf-hint{
+      display: block;
+      margin: 0 0 12px 0;
+      font-size: 13.5px;
+      color: var(--gray);
+    }
+    .project-info{ margin-bottom: 24px; padding-bottom: 22px; }
+    .pdf-pages{ gap: 12px; }
+
+    .rightcol .about-brief,
+    .rightcol .hr{ display: none; }
+    body[data-page="contact"] #rightcol,
+    body[data-page="contact"] #ruleRight{ display: none; }
+    .contact-block a.email,
+    .contact-block a.social{ font-size: 16px; padding: 6px 0; margin: 0; }
+    .back-to-top{
+      width: calc(100% - 2 * var(--gutter));
+      margin: 12px var(--gutter) 28px var(--gutter);
+      padding: 9px 15px 14px 15px;
+      font-size: 13px;
+    }
+  }
+
+  @media (min-width: 620px) and (max-width: 1080px){
+    .feed > *{ max-width: 720px; margin-left: auto; margin-right: auto; }
+    .look-hero{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
+    .look-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="wrap" id="wrap">
+  <aside class="scroll-col" id="leftcol"></aside>
+  <div class="rule-v" id="ruleLeft"></div>
+  <main class="scroll-col" id="center-content"></main>
+  <div class="rule-v" id="ruleRight"></div>
+  <aside class="rightcol scroll-col" id="rightcol"></aside>
+</div>
+
+<button class="back-to-top" id="backToTop" type="button">back to top &uarr;</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+  (function(){
+    const redirect = sessionStorage.redirect;
+    delete sessionStorage.redirect;
+    if(redirect && redirect !== location.pathname + location.search + location.hash){
+      history.replaceState(null, '', redirect);
+    }
+  })();
+
+  const PROJECTS = [
+    {
+      id: 'saddles',
+      title: 'Saddles',
+      year: '2025',
+      category: 'Product Development',
+      work: 'Full product development: concept, merchandising, grading, technical design',
+      blurb: 'Technical design, grading, and marker-making for a patchwork canvas shacket, built as a complete Men\u2019s Big &amp; Tall (XL to 5XL) size run.',
+      date: 'Fall 2025',
+      context: 'Coursework for FTM 318 (Fashion Development Processes)',
+      overview: 'A semester-long product development project focused on designing, patternmaking, and manufacturing a fully graded size run (XL to 5XL) of a Western-inspired canvas shacket for an imagined brand, Saddles. Serving as Technical Designer, the focus was on translating original sketches into production-ready patterns, applying extended size grade rules, building efficient production markers, and executing the physical assembly.',
+      cover: 'assets/saddles-preview.jpg',
+      ratio: '1200 / 396',
+      thumb: 'object-position: 2% center',
+      pdf: 'projects/saddles.pdf'
+    },
+    {
+      id: 'dress-trousers',
+      title: 'Dress Trousers',
+      year: '2025',
+      category: 'Product Development',
+      work: 'Patternmaking &amp; construction',
+      blurb: 'A fully handmade pair of dress trousers, drafted over three fit iterations to refine rise, seat drape, and waist suppression.',
+      date: 'Fall 2025',
+      context: 'Independent / Personal Design Project',
+      overview: 'A self-directed technical patternmaking and tailoring exploration focused on drafting and constructing a custom pair of wide-leg, high-waisted dress trousers from an 85/15 wool-poly gabardine. The project documents a multi-draft fit-refinement process, testing seat balance, rise geometry, and waist suppression across three iterations before executing final construction details like double welt back pockets, side-slash pockets, and hand-finished trims.',
+      cover: 'assets/dress-trousers-preview.jpg',
+      ratio: '1200 / 626',
+      pdf: 'projects/dress-trousers.pdf'
+    },
+    {
+      id: 'modern-americana',
+      title: 'Modern Americana',
+      year: '2025',
+      category: 'Design',
+      work: 'CAD for apparel: Illustrator, Gerber AccuMark',
+      blurb: 'A digitally developed menswear capsule rooted in Westernwear tradition, carried from mood board through Gerber AccuMark patterns and CLO3D virtual fitting.',
+      date: 'Spring 2025',
+      context: 'Computer-Aided Design (CAD) Final Project Portfolio',
+      overview: 'A digitally developed menswear capsule rooted in Westernwear traditions, reinterpreted through contemporary fit, proportion, and construction. The project documents a full digital CAD workflow, from initial visual concepts and mood boards to technical flats, Gerber AccuMark pattern drafting, model editing, and 3D virtual fitting simulations in CLO3D.',
+      cover: 'assets/modern-americana-preview.jpg',
+      ratio: '1200 / 721',
+      pdf: 'projects/modern-americana.pdf'
+    },
+    {
+      id: 'universal-design',
+      title: 'Universal Design Trousers',
+      year: '2025',
+      category: 'Product Development',
+      work: 'Patternmaking',
+      blurb: 'A trouser patterned around NC State\u2019s Principles of Universal Design, with an adjustable back belt tab built in for a more accommodating fit.',
+      date: 'Spring 2025',
+      context: 'Coursework for FTM 315',
+      overview: 'A technical patternmaking and garment construction project guided by NC State\u2019s Principles of Universal Design. Drawing inspiration from vintage M-65 field pants and U.S. Navy trousers, the design incorporates a high rise, generous ease, an adjustable button-tab waistband, and high-capacity military pockets to maximize accessibility, comfort, and functionality without compromising silhouette.',
+      cover: 'assets/universal-design-preview.jpg',
+      ratio: '1200 / 677',
+      thumb: 'object-fit: contain; background: #f4f1ec',
+      pdf: 'projects/universal-design.pdf'
+    },
+    {
+      id: 'atelier-terre',
+      title: 'Atelier Terre',
+      year: '2026',
+      category: 'Marketing',
+      work: 'Marketing &amp; new product development',
+      blurb: 'A sustainable luxury handbag brand pitch built around plant-based leather alternatives, covering market viability, sourcing, and financial strategy.',
+      date: 'Spring 2026',
+      context: 'Entrepreneurship Venture Presentation &amp; Feasibility Paper',
+      overview: 'A comprehensive business plan and product pitch for Atelier Terre, a sustainably crafted luxury handbag brand utilizing plant-based leather alternatives including cactus, pineapple leaf fiber, and mycelium. The project establishes complete market viability, financial strategy, and sourcing frameworks. Personal responsibilities centered on sourcing and market research: identifying bio-based textile suppliers, evaluating material trade-offs, and building supply chain logistics alongside target consumer analysis.',
+      cover: 'assets/atelier-terre-preview.jpg',
+      ratio: '1200 / 674',
+      thumb: 'object-fit: contain; background: #f4f3ee',
+      pdf: 'projects/atelier-terre.pdf',
+      paper: 'projects/atelier-terre-paper.docx'
+    },
+    {
+      id: 'allen-edmonds',
+      title: 'Allen Edmonds Brand Recommendation',
+      year: '2025',
+      category: 'Marketing',
+      work: 'Marketing &amp; brand strategy',
+      blurb: 'A brand and SWOT analysis exploring how Allen Edmonds can deepen relevance with Generation X through personalization, retail experience, and strategic partnerships.',
+      date: 'Spring 2025',
+      context: 'Brand Strategy &amp; Market Analysis Presentation',
+      overview: 'A strategic group analysis evaluating Allen Edmonds\u2019 market positioning and opportunities to drive growth among Generation X consumers. The proposal outlines actionable brand initiatives, including accessory-driven customization, a consumer-led \u201cBring It Back\u201d archival footwear release campaign, expansion into women\u2019s footwear, and experiential in-store \u201cCustom Labs.\u201d',
+      cover: 'assets/allen-edmonds-preview.jpg',
+      ratio: '1200 / 676',
+      thumb: 'object-position: 92% center',
+      pdf: 'projects/allen-edmonds.pdf'
+    }
+  ];
+
+  const MERIDIAN = {
+    youtube: 'https://www.youtube.com/watch?v=UUP4fFaHDKI',
+    videoShape: '16 / 9',
+    synopsis: [
+      'Meridian is built around contrast and the balance between opposing forces. Modern life is built for ease; everything moves faster, cleaner, more precise, until the process behind it disappears completely. But it’s the process, the balance, the imperfection, and the tension behind all of them that creates a human experience. Meridian explores the tension of competing ideas, emphasizing the contrast and allowing the space between these forces to feel like comfort rather than discomfort. That tension shapes how the collection is constructed: masculine &amp; feminine, precision &amp; wear, rigid &amp; soft, military &amp; romance.',
+      'These six looks were created for NC State’s Threads senior runway show, where Fashion Product Development majors culminate their experience and learning into a tangible runway collection. My collection focused on ready-to-wear, and each garment was created to stand on its own as a wearable piece that fit within a broader theme. The design direction emphasizes material stories and silhouette direction, with a background focused in vintage and minimalism.'
+    ],
+    award: 'Awarded Best in Show: Ready-to-Wear',
+    moodboard: 'Moodboard',
+    models: ['Pierce Plante', 'Patrick Manrique', 'Damion Chapman', 'Tobyn Night', 'Penelope Allen', 'Lauren Moreton'],
+    songs: [
+      'Aldehydes &amp; Ketones \u2014 Ecco2k',
+      'From the Sea // It Looms \u2014 Leon Vynehall'
+    ],
+    looks: [
+      {
+        id: 'look-1',
+        title: 'Look 1',
+        photo: 'Look 1',
+        pieces: 'Deck Jacket / Relaxed Trouser',
+        gallery: [],
+        garments: [
+          {
+            name: 'Deck Jacket in Waxed Duck Canvas',
+            details: [
+              '10oz 100% cotton duck canvas in black, hand-waxed throughout',
+              'Lined in woolen flannel at front and back bodice',
+              'Slightly boxy through the chest, fitted at the shoulders and neckline, with a slight drop shoulder',
+              'Flat-felled seams throughout',
+              'Corduroy-lined collar and sleeve cuffs',
+              'Horn button closures at front placket and collar'
+            ],
+            pattern: [
+              ['method', 'CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Basic bodice block, altered for jacket ease'],
+              ['fit tests', '3D renders in CLO3D']
+            ],
+            process: 'Ease was extended along the chest and armholes until the jacket block was correct in virtual fittings, based on measurements. The placket extension, collar, sleeves, cuffs, and facings were all drafted in Gerber AccuMark.'
+          },
+          {
+            name: 'Relaxed Trouser in Wool Gabardine',
+            details: [
+              '7oz 100% wool gabardine in black',
+              'Relaxed fit with a high waist and straight leg',
+              'Denim waistband',
+              'Patch back pockets',
+              'Zipper fly with horn button closures'
+            ],
+            pattern: [
+              ['method', 'Flat pattern, CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Custom flat-drafted pant block'],
+              ['fit tests', 'Muslin']
+            ],
+            process: 'Ease and fit were added throughout the process. Fit was worked out in muslin, then transferred into CAD.'
+          }
+        ]
+      },
+      {
+        id: 'look-2',
+        title: 'Look 2',
+        photo: 'Look 2',
+        pieces: 'Dress Shirt / Flared Work Pant',
+        gallery: [],
+        garments: [
+          {
+            name: 'Dress Shirt in Pinstripe Cotton',
+            details: [
+              '5.5oz 100% Italian cotton in white and black pinstripe',
+              'Extended 3.5&quot; point collar',
+              'French placket across center front',
+              'OG-107-style front chest pockets',
+              'Horn button closures'
+            ],
+            pattern: [
+              ['method', 'CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Basic shirt block, altered for ease and fit'],
+              ['fit tests', '3D renders in CLO3D']
+            ],
+            process: 'The collar, collar stand, sleeves, and extension were drafted to form. Pinstripes were matched pattern-to-pattern during cutting.'
+          },
+          {
+            name: 'Flared Work Pant in Black Cone Denim',
+            details: [
+              '11.5oz 100% cotton cone denim in black, 2x1, unsanforized',
+              'Slim top block, flared from the knee down',
+              'Split center-back waistband with double adjustable cinches running from back dart to side seam',
+              'Side-slash front pockets',
+              'Welted back pockets with flap and button closure',
+              'Horn button fly'
+            ],
+            pattern: [
+              ['method', 'CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Custom pant block'],
+              ['fit tests', '3D renders in CLO3D']
+            ],
+            process: 'Once the block was created, details were added by fit in Gerber AccuMark. Length was extended to give a small break at the hem. After the CLO3D fit tests, final adjustments were made in AccuMark.'
+          }
+        ]
+      },
+      {
+        id: 'look-3',
+        title: 'Look 3',
+        photo: 'Look 3',
+        pieces: 'Chore Blazer / Flared Jean',
+        gallery: [],
+        garments: [
+          {
+            name: 'Chore Blazer in Japanese Linen Blend',
+            details: [
+              '7oz 15% linen / 85% cotton Japanese linen blend in black',
+              'Interfaced with horsehair canvas at facings and lapel',
+              'Split raglan sleeve construction',
+              'French and flat-felled seams throughout',
+              'Center-front lapel built to both roll over and stay open',
+              'Front waist patch pockets and single-welt chest pocket',
+              'Horn button closures'
+            ],
+            pattern: [
+              ['method', 'CAD drafted'],
+              ['tools', 'Gerber AccuMark, CLO3D'],
+              ['base', 'Basic bodice block, altered for jacket ease and fit'],
+              ['fit tests', '3D renders in CLO3D']
+            ],
+            process: 'The raglan sleeves were drafted from body measurements and sleeve inclination. The lapel was drafted to overlap as a flat extension.'
+          },
+          {
+            name: 'Flared Jean in Indigo Cone Denim',
+            details: [
+              '10oz 100% cotton cone denim in raw indigo, unsanforized',
+              'High rise with a classic fit to the knee and exaggerated flare below',
+              '9 ¾&quot; leg opening',
+              'Five-pocket construction with coin pocket'
+            ],
+            pattern: [
+              ['method', 'Flat pattern'],
+              ['base', 'Basic pant block'],
+              ['fit tests', 'Muslin on live model']
+            ],
+            process: 'The block was altered for fit throughout the process, then adjusted into the final pattern after the muslin fittings.'
+          }
+        ]
+      },
+      {
+        id: 'look-4',
+        title: 'Look 4',
+        photo: 'Look 4',
+        pieces: 'Asymmetric Cowl-Neck Dress',
+        gallery: [],
+        garments: [
+          {
+            name: 'Asymmetric Cowl-Neck Dress in Sanded Twill',
+            details: [
+              '8oz 100% cotton sanded twill in navy/black',
+              'Full length with a flared hem',
+              'Dramatized cowl with extended shoulder sleeves',
+              'Flat-felled center front and shoulder seams',
+              'Bias tape finish at neckline and armholes',
+              'Front cowl folds over to a horn button closure at the neck, whip-stitched in to create a faux lapel',
+              'Back cowl is left open, with a hook-and-eye closure into an invisible zipper'
+            ],
+            pattern: [
+              ['method', 'Draped on dress form'],
+              ['base', 'Combined skirt and bodice blocks'],
+              ['fit tests', 'Dress form and on body']
+            ],
+            process: 'Generous ease was added below the waist for a smooth flare. The side seams join below the hips, and the center front and center back seams were kept split. Extended shoulder seams create the sleeve, and extending the neckline outward created the front and back cowls.'
+          }
+        ]
+      },
+      {
+        id: 'look-5',
+        title: 'Look 5',
+        photo: 'Look 5',
+        pieces: 'Button Vest / Relaxed Trouser / Wrap Skirt',
+        gallery: [],
+        garments: [
+          {
+            name: 'Button Vest in Heathered Wool',
+            details: [
+              '6.5oz 100% heathered wool',
+              'Lined in a brown polyester/wool blend twill',
+              'Armhole princess seams at front and back',
+              'Horn button closure at overlap'
+            ],
+            pattern: [
+              ['method', 'Flat pattern'],
+              ['base', 'Bodice block, altered to the model'],
+              ['fit tests', 'Dress form']
+            ],
+            process: 'Armhole princess seams were added by slash and spread, followed by ease through the armhole, neckline, and bust. Extensions were added across center front, with a slope from the hem to the bottom of the front extension.'
+          },
+          {
+            name: 'Relaxed Trouser in Wool Gabardine',
+            details: [
+              '11oz 100% wool gabardine in black',
+              'Relaxed fit with a straight leg, full length',
+              'Side-slash front pockets',
+              'Welted back pockets',
+              'Zipper fly'
+            ],
+            pattern: [
+              ['method', 'Flat pattern'],
+              ['base', 'Pant block from measurements'],
+              ['fit tests', 'Muslin on live model']
+            ],
+            process: 'The trouser was first made in muslin, then went through live fit tests to approve additions in ease. Ease was controlled from the hip down to create a true straight, relaxed fit.'
+          },
+          {
+            name: 'Wrap Skirt in Woolen Flannel',
+            details: [
+              '6oz 100% woolen flannel',
+              'Knee length, worn over the trouser',
+              'Pleated throughout',
+              'Attaches at the trouser waistband with horn buttons',
+              'Split at center back with a button closure'
+            ],
+            pattern: [
+              ['method', 'Draped over the trouser'],
+              ['base', 'Basic skirt block'],
+              ['fit tests', 'Muslin on dress form, over the trouser']
+            ],
+            process: 'The skirt was draped on top of the trouser, following the waistband where the two connect. The block was slashed to create the pleats, then extended to hit the knee. The skirt’s own waistband was removed, and it was split at center back with a button closure.'
+          }
+        ]
+      },
+      {
+        id: 'look-6',
+        title: 'Look 6',
+        photo: 'Look 6',
+        pieces: 'Fitted Jacket / Pleated Skirt',
+        gallery: [],
+        garments: [
+          {
+            name: 'Fitted Jacket in Cotton Duvetyne',
+            details: [
+              '9oz 100% cotton duvetyne with a napped face',
+              'Lined in lightweight cotton lawn',
+              'Interfaced with horsehair canvas at front and back bodice',
+              'Princess seamed, with a front that splits from the waist and lengthens toward center back',
+              'Set-in two-piece sleeve with forward twist',
+              'Stand collar with fabric button closure',
+              '1&quot; jump hems at sleeve cuff and bodice'
+            ],
+            pattern: [
+              ['method', 'Live draping, flat pattern'],
+              ['base', 'Bodice block from model measurements'],
+              ['fit tests', 'Muslin on live model']
+            ],
+            process: 'Princess seams and style lines were incorporated into the block. The pattern was developed like a three-panel suit jacket, with the panels lined up side by side so the armholes, ease, and the connection from center front to center back could be worked out directly against each other. The extension was trued in muslin after the princess seams were sewn, and the muslin went through several iterations before the final pattern. Sleeves were drafted with a fitted bicep and a slight flare at the wrist. The lining was flat patterned, with a 1&quot; turn-up at the hem and sleeve cuffs.'
+          },
+          {
+            name: 'Pleated Skirt in Striped Wool Gabardine',
+            details: [
+              '6.5oz 100% wool gabardine in black and grey stripe',
+              'Mid-length',
+              'Asymmetric triple pleat along front left side',
+              'Double back darts',
+              'Invisible zipper at side seam'
+            ],
+            pattern: [
+              ['method', 'Flat pattern'],
+              ['base', 'Two skirt blocks, mirrored and joined at center front'],
+              ['fit tests', 'Muslin on live model']
+            ],
+            process: 'The joined block was slashed down the left side to create the asymmetrical pleats. An invisible zipper was added at the side seam to join the French seam finish. The hem was exaggerated for a mid-length flare.'
+          }
+        ]
+      }
+    ]
+  };
+
+  const PROJECT_SECTIONS = ['Design', 'Product Development', 'Marketing'];
+
+  const ALL_PROJECTS = [
+    {
+      id: 'meridian',
+      route: 'meridian',
+      title: 'Meridian',
+      year: '2026',
+      date: 'Fall 2026',
+      category: 'Design',
+      work: 'Senior studio collection',
+      blurb: 'A six-look ready-to-wear collection shown at NC State\u2019s Threads senior runway show. Awarded Best in Show: Ready-to-Wear.',
+      cover: 'assets/meridian-preview.jpg',
+      ratio: '1200 / 1194',
+      featured: true
+    },
+    ...PROJECTS.map(p => ({ ...p, route: 'projects/' + p.id }))
+  ];
+
+  const TOP_ROUTES = ['meridian', 'projects', 'about', 'resume', 'contact'];
+  const PROJECT_IDS = PROJECTS.map(p => p.id);
+  const LOOK_IDS = MERIDIAN.looks.map(l => l.id);
+
+  function isSubRoute(parent, id){
+    return (parent === 'projects' && PROJECT_IDS.includes(id))
+      || (parent === 'meridian' && LOOK_IDS.includes(id));
+  }
+
+  function computeBasePath(){
+    let path = location.pathname.replace(/\/+$/, '');
+    const segments = path.split('/');
+    const last = segments[segments.length - 1];
+    const secondLast = segments[segments.length - 2];
+    if(isSubRoute(secondLast, last)){
+      segments.pop();
+      segments.pop();
+    } else if(TOP_ROUTES.includes(last)){
+      segments.pop();
+    }
+    return segments.join('/') + '/';
+  }
+  const BASE_PATH = computeBasePath();
+
+  function routeHref(route){
+    return route === '' ? BASE_PATH : BASE_PATH + route;
+  }
+
+  function assetUrl(path){
+    return BASE_PATH + encodeURI(path);
+  }
+
+  function currentRouteFromPath(){
+    let path = location.pathname;
+    if(path.startsWith(BASE_PATH)) path = path.slice(BASE_PATH.length);
+    path = path.replace(/^\/+|\/+$/g, '');
+    if(!path) return '';
+    const parts = path.split('/');
+    if(parts.length === 1 && TOP_ROUTES.includes(parts[0])) return parts[0];
+    if(parts.length === 2 && isSubRoute(parts[0], parts[1])){
+      return parts.join('/');
+    }
+    return '';
+  }
+
+  const PDF_LIB_READY = typeof pdfjsLib !== 'undefined';
+  if(PDF_LIB_READY){
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  let pdfDetailToken = 0;
+  let pdfDetailObserver = null;
+
+  async function viewProjectDetail(id){
+    const p = PROJECTS.find(x => x.id === id);
+    const token = ++pdfDetailToken;
+    if(pdfDetailObserver){ pdfDetailObserver.disconnect(); pdfDetailObserver = null; }
+
+    if(!p){
+      viewProjects();
+      return;
+    }
+
+    const pdfUrl = assetUrl(p.pdf);
+
+    const infoHTML = (p.date || p.context || p.overview) ? `
+      <div class="project-info">
+        <div class="stat-list">
+          ${p.date ? `<div class="stat"><span class="stat-label">date</span><span class="stat-value">${p.date}</span></div>` : ''}
+          ${p.context ? `<div class="stat"><span class="stat-label">context</span><span class="stat-value">${p.context}</span></div>` : ''}
+        </div>
+        ${p.overview ? `<p class="project-overview">${p.overview}</p>` : ''}
+      </div>
+    ` : '';
+
+    const paperHTML = p.paper ? `
+      <div class="pdf-paper-link">
+        <a href="${assetUrl(p.paper)}" target="_blank" rel="noopener">view the written paper &rarr;</a>
+      </div>
+    ` : '';
+
+    center.className = 'feed scroll-col';
+    center.innerHTML = `
+      <p class="page-label">${p.title.replace(/&amp;/g, '&')}</p>
+      ${infoHTML}
+      ${paperHTML}
+      <p class="pdf-hint">tap any page to open it full size</p>
+      <div class="pdf-pages" id="pdfPages"></div>
+    `;
+    const pagesEl = document.getElementById('pdfPages');
+
+    if(!PDF_LIB_READY){
+      pagesEl.innerHTML = `<p class="pdf-status-inline">the pdf viewer didn't load. <a href="${pdfUrl}" target="_blank" rel="noopener">open the pdf directly instead</a>.</p>`;
+      return;
+    }
+
+    pagesEl.innerHTML = '<p class="pdf-status-inline">loading…</p>';
+
+    try{
+      const doc = await pdfjsLib.getDocument(pdfUrl).promise;
+      if(token !== pdfDetailToken) return;
+
+      const first = (await doc.getPage(1)).getViewport({ scale: 1 });
+      if(token !== pdfDetailToken) return;
+
+      pagesEl.innerHTML = '';
+      for(let i = 1; i <= doc.numPages; i++){
+        const slot = document.createElement('a');
+        slot.href = `${pdfUrl}#page=${i}`;
+        slot.target = '_blank';
+        slot.rel = 'noopener';
+        slot.setAttribute('aria-label', `Open page ${i} full size`);
+        slot.style.aspectRatio = `${first.width} / ${first.height}`;
+        slot.className = 'pdf-page-slot';
+        slot.dataset.pageNum = String(i);
+        pagesEl.appendChild(slot);
+      }
+
+      pdfDetailObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            pdfDetailObserver.unobserve(entry.target);
+            renderDetailPage(doc, entry.target, token);
+          }
+        });
+      }, { rootMargin: '600px 0px' });
+
+      Array.from(pagesEl.children).forEach(slot => pdfDetailObserver.observe(slot));
+    } catch(err){
+      if(token !== pdfDetailToken) return;
+      pagesEl.innerHTML = `<p class="pdf-status-inline">this pdf couldn't be loaded here. <a href="${pdfUrl}" target="_blank" rel="noopener">open it directly instead</a>.</p>`;
+    }
+  }
+
+  function renderDetailPage(doc, slot, token){
+    const num = parseInt(slot.dataset.pageNum, 10);
+    doc.getPage(num).then(page => {
+      if(token !== pdfDetailToken) return;
+      const width = slot.clientWidth || center.clientWidth || 800;
+      const base = page.getViewport({ scale: 1 });
+      const density = Math.min(window.devicePixelRatio || 1, width < 600 ? 3 : 2);
+      const scale = width / base.width * density;
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext('2d');
+
+      page.render({ canvasContext: ctx, viewport }).promise.then(() => {
+        if(token !== pdfDetailToken) return;
+        slot.innerHTML = '';
+        slot.appendChild(canvas);
+      });
+    });
+  }
+
+  document.getElementById('backToTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const NAV_LINKS = [
+    { route: 'meridian', label: 'meridian', feature: true },
+    { route: '', label: 'home' },
+    { route: 'projects', label: 'projects' },
+    { route: 'about', label: 'about' },
+    { route: 'resume', label: 'resume' },
+    { route: 'contact', label: 'contact' }
+  ];
+
+  const openLists = { looks: false, projects: false };
+  let timelineNewestFirst = true;
+
+  function navLink(route, currentRoute, label, cls){
+    const classes = [cls, route === currentRoute ? 'current' : ''].filter(Boolean).join(' ');
+    return `<a href="${routeHref(route)}" data-route="${route}"${classes ? ` class="${classes}"` : ''}>${label}</a>`;
+  }
+
+  function toggleButton(list, label){
+    const open = openLists[list];
+    return `<button type="button" class="nav-toggle${open ? ' open' : ''}" data-toggle="${list}" aria-label="${label}" aria-expanded="${open}"></button>`;
+  }
+
+  function subList(list, html){
+    return `<div class="nav-sublist${openLists[list] ? ' open' : ''}" data-list="${list}">${html}</div>`;
+  }
+
+  function lookLinks(currentRoute){
+    return MERIDIAN.looks.map(look => navLink('meridian/' + look.id, currentRoute, look.title.toLowerCase())).join('');
+  }
+
+  function buildNav(currentRoute){
+    const top = currentRoute.split('/')[0];
+    return NAV_LINKS.map(l => {
+      const link = l.feature
+        ? navLink(l.route, top, `${l.label}<span class="nav-feature-sub">senior studio collection</span>`, 'nav-feature')
+        : navLink(l.route, top, l.label);
+      if(currentRoute === '') return link;
+      if(l.feature){
+        return `<div class="nav-group nav-group-feature"><div class="nav-row">${link}${toggleButton('looks', 'Show looks')}</div>${subList('looks', lookLinks(currentRoute))}</div>`;
+      }
+      if(l.route === 'projects'){
+        const projects = PROJECT_SECTIONS.map(section => `
+          <p class="nav-sublist-label">${section}</p>
+          ${ALL_PROJECTS.filter(p => p.category === section).map(p => navLink(p.route, currentRoute, p.title)).join('')}
+        `).join('');
+        return `<div class="nav-group"><div class="nav-row">${link}${toggleButton('projects', 'Show projects')}</div>${subList('projects', projects)}</div>`;
+      }
+      return link;
+    }).join('');
+  }
+
+  function projectListHTML(currentRoute){
+    return PROJECT_SECTIONS.map(section => `
+      <section class="project-section">
+        <h2 class="label">${section}</h2>
+        ${ALL_PROJECTS.filter(p => p.category === section).map(p => `
+          <div class="project-item" data-project="${p.id}">
+            <a class="project-thumb" href="${routeHref(p.route)}" data-route="${p.route}" tabindex="-1" aria-hidden="true"><img src="${assetUrl(p.cover)}" alt="" loading="lazy"${p.thumb ? ` style="${p.thumb}"` : ''}></a>
+            <div class="project-row">
+              ${navLink(p.route, currentRoute, `<span>${p.title}</span><span class="project-year">${p.year}</span>`, p.featured ? 'featured' : '')}
+              ${p.featured ? toggleButton('looks', 'Show looks') : ''}
+            </div>
+            <span class="project-work">${p.work}</span>
+            ${p.featured ? subList('looks', lookLinks(currentRoute)) : ''}
+          </div>
+        `).join('')}
+      </section>
+    `).join('');
+  }
+
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    const button = document.getElementById('menuToggle');
+    button.textContent = open ? 'close' : 'menu';
+    button.setAttribute('aria-expanded', open);
+    leftcol.scrollTop = 0;
+  }
+  document.addEventListener('click', (e) => {
+    if(e.target.closest('#menuToggle')) setMenu(!document.body.classList.contains('menu-open'));
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    const toggle = e.target.closest('.nav-toggle');
+    if(!toggle) return;
+    const list = toggle.dataset.toggle;
+    const open = openLists[list] = !openLists[list];
+    document.querySelectorAll(`[data-toggle="${list}"]`).forEach(button => {
+      button.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll(`[data-list="${list}"]`).forEach(el => el.classList.toggle('open', open));
+  });
+
+  const wrap = document.getElementById('wrap');
+  const leftcol = document.getElementById('leftcol');
+  const center = document.getElementById('center-content');
+  const rightcol = document.getElementById('rightcol');
+
+  function fitName(){
+    const probe = document.createElement('h1');
+    probe.className = 'mega-name';
+    probe.style.cssText = 'position:absolute;visibility:hidden;width:max-content;';
+    probe.innerHTML = '<span class="word" style="font-size:100px">Stockmoe</span>';
+    document.body.appendChild(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    if(width) document.documentElement.style.setProperty('--name-size', Math.min(54, Math.floor(24800 / width * 10) / 10) + 'px');
+  }
+  fitName();
+  if(document.fonts){
+    document.fonts.ready.then(fitName);
+    document.fonts.addEventListener('loadingdone', fitName);
+  }
+
+  const MEGA_NAME = '<span class="word">Collin</span><span class="word">Stockmoe</span>';
+
+  function renderRight(){
+    rightcol.innerHTML = `
+      <div class="about-brief">
+        <h2 class="label">About</h2>
+        <p>senior at north carolina state university studying fashion &amp; textile management. focused on garment construction, pattern development, and technical design.</p>
+      </div>
+      <hr class="hr">
+      <div>
+        <h2 class="label">Contact</h2>
+        <div class="contact-block">
+          <a class="email" href="mailto:collinstockmoe@gmail.com">collinstockmoe@gmail.com</a>
+          <a class="social" href="https://www.instagram.com/collinstockmoe/" target="_blank" rel="noopener">instagram</a>
+          <a class="social" href="https://www.linkedin.com/in/collin-stockmoe-900470246/" target="_blank" rel="noopener">linkedin</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLeft(currentRoute){
+    leftcol.className = 'bio scroll-col';
+    leftcol.innerHTML = `
+      <h1 class="mega-name"><a href="${routeHref('')}" data-route="">${MEGA_NAME}</a></h1>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false">menu</button>
+      <img class="headshot" src="${assetUrl('assets/headshot.png')}" alt="Portrait of Collin Stockmoe">
+      ${currentRoute === '' ? `
+      <div class="home-desc">
+        <p class="home-tagline">fashion &amp; textile management, concentrating in product development &amp; management at nc state university.</p>
+        <p class="home-caption">raleigh, nc</p>
+      </div>` : ''}
+      <nav class="sitenav">${buildNav(currentRoute)}</nav>
+      ${currentRoute === '' ? '' : `<div class="side-projects">${projectListHTML(currentRoute)}</div>`}
+    `;
+  }
+
+  function showPreview(id){
+    const p = ALL_PROJECTS.find(x => x.id === id);
+    rightcol.innerHTML = `
+      <figure class="home-preview">
+        <a href="${routeHref(p.route)}" data-route="${p.route}"><img src="${assetUrl(p.cover)}" alt="${p.title}"></a>
+        <figcaption>${p.title}, ${p.date}</figcaption>
+      </figure>
+    `;
+  }
+
+  function viewHome(){
+    center.className = 'feed scroll-col';
+    center.innerHTML = `<div class="home-list">${projectListHTML('')}</div>`;
+    showPreview('meridian');
+    ALL_PROJECTS.forEach(p => { new Image().src = assetUrl(p.cover); });
+    center.querySelectorAll('.project-item').forEach(item => {
+      const show = () => showPreview(item.dataset.project);
+      item.addEventListener('mouseenter', show);
+      item.addEventListener('focusin', show);
+    });
+  }
+
+  function dateValue(date){
+    const [season, year] = date.split(' ');
+    return Number(year) + (season === 'Fall' ? 0.5 : 0);
+  }
+
+  function viewProjects(){
+    const entries = [...ALL_PROJECTS].sort((a, b) => dateValue(b.date) - dateValue(a.date));
+    if(!timelineNewestFirst) entries.reverse();
+
+    center.className = 'feed scroll-col';
+    center.innerHTML = `
+      <div class="timeline-head">
+        <p class="page-label">Projects</p>
+        <button type="button" class="timeline-sort" id="timelineSort">${timelineNewestFirst ? 'start from oldest' : 'start from newest'}</button>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-progress" id="timelineProgress"></div>
+        ${entries.map((p, i) => `
+          ${i === 0 || entries[i - 1].date !== p.date ? `<div class="timeline-date">${p.date}</div>` : ''}
+          <article class="timeline-item${i % 2 ? ' flip' : ''}">
+            <a class="timeline-photo" href="${routeHref(p.route)}" data-route="${p.route}"><img src="${assetUrl(p.cover)}" alt="${p.title}" style="aspect-ratio: ${p.ratio}"></a>
+            <div class="timeline-text">
+              <span class="timeline-category">${p.category}</span>
+              <h3>${p.title}</h3>
+              <span class="project-work">${p.work}</span>
+              <p>${p.blurb}</p>
+              <a class="timeline-open" href="${routeHref(p.route)}" data-route="${p.route}">open ${p.featured ? 'collection' : 'project'} &rarr;</a>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('timelineSort').addEventListener('click', () => {
+      timelineNewestFirst = !timelineNewestFirst;
+      viewProjects();
+      center.scrollTop = 0;
+    });
+    center.querySelectorAll('.timeline-photo img').forEach(img => img.addEventListener('load', updateTimeline));
+    updateTimeline();
+  }
+
+  function updateTimeline(){
+    const timeline = document.getElementById('timeline');
+    if(!timeline) return;
+    const box = timeline.getBoundingClientRect();
+    const scroller = center.scrollHeight > center.clientHeight + 1 ? center : document.documentElement;
+    const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4;
+    const reach = atEnd ? box.bottom : window.innerHeight * 0.6;
+    document.getElementById('timelineProgress').style.height = Math.min(Math.max(reach - box.top, 0), box.height) + 'px';
+    timeline.querySelectorAll('.timeline-item').forEach(item => {
+      const r = item.getBoundingClientRect();
+      const dot = window.innerWidth > 1280 ? r.top + r.height / 2 : r.top + 14;
+      if(r.top < window.innerHeight * 0.92) item.classList.add('seen');
+      item.classList.toggle('passed', dot <= reach);
+    });
+  }
+  center.addEventListener('scroll', updateTimeline, { passive: true });
+  window.addEventListener('scroll', updateTimeline, { passive: true });
+  window.addEventListener('resize', updateTimeline);
+
+  const LOOK_PHOTO_TYPES = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+  const lookPhotoFound = {};
+
+  function lookPhotoHTML(look){
+    const type = lookPhotoFound[look.photo] || LOOK_PHOTO_TYPES[0];
+    return `<span class="look-frame"><img src="${assetUrl(`assets/${look.photo}.${type}`)}" data-look-photo="${look.photo}" alt="Meridian ${look.title}: ${look.pieces}"></span>`;
+  }
+
+  function wireLookPhotos(){
+    center.querySelectorAll('img[data-look-photo]').forEach(img => {
+      const name = img.dataset.lookPhoto;
+      let i = 0;
+      const used = () => lookPhotoFound[name] || LOOK_PHOTO_TYPES[i];
+      img.addEventListener('load', () => { lookPhotoFound[name] = used(); });
+      img.addEventListener('error', () => {
+        i++;
+        if(i < LOOK_PHOTO_TYPES.length){
+          img.src = assetUrl(`assets/${name}.${LOOK_PHOTO_TYPES[i]}`);
+        } else {
+          img.outerHTML = `<span class="media-missing">${name}</span>`;
+        }
+      });
+    });
+  }
+
+  function runwayHTML(){
+    const match = MERIDIAN.youtube.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+    if(!match) return '<div class="media-missing video">runway video coming soon</div>';
+    return `<iframe class="meridian-video" style="aspect-ratio: ${MERIDIAN.videoShape}" src="https://www.youtube-nocookie.com/embed/${match[1]}?rel=0&playsinline=1" title="Meridian runway video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  }
+
+  function wireMoodboard(){
+    const board = document.getElementById('moodboard');
+    const img = board.querySelector('img');
+    const files = [MERIDIAN.moodboard, MERIDIAN.moodboard.toLowerCase()].flatMap(n => ['jpg', 'png', 'jpeg'].map(type => `${n}.${type}`));
+    let i = 0;
+    const load = () => { img.src = assetUrl('assets/' + files[i]); };
+    img.addEventListener('load', () => { board.hidden = false; });
+    img.addEventListener('error', () => {
+      i++;
+      if(i < files.length) load();
+    });
+    board.addEventListener('click', () => {
+      const open = board.getAttribute('aria-expanded') !== 'true';
+      board.setAttribute('aria-expanded', open);
+      board.style.height = open ? img.offsetHeight + 2 + 'px' : '';
+      board.querySelector('span').textContent = open ? 'close moodboard' : 'view moodboard';
+    });
+    load();
+  }
+
+  function viewMeridian(){
+    center.className = 'feed scroll-col';
+    center.innerHTML = `
+      <p class="page-label meridian-title">Meridian</p>
+      <p class="meridian-sub">Senior Studio Collection, Fall 2026</p>
+
+      <button type="button" class="moodboard" id="moodboard" aria-expanded="false" hidden>
+        <img alt="Meridian moodboard">
+        <span>view moodboard</span>
+      </button>
+
+      <section class="meridian-section">
+        <h2 class="label">Runway</h2>
+        ${runwayHTML()}
+      </section>
+
+      <div class="meridian-synopsis">
+        <h2 class="section-title">Collection Synopsis</h2>
+        ${MERIDIAN.synopsis.map(p => `<p>${p}</p>`).join('')}
+        <p class="meridian-award">${MERIDIAN.award}</p>
+      </div>
+
+      <section class="meridian-section">
+        <h2 class="section-title">Explore the Collection</h2>
+        <h2 class="label">Looks</h2>
+        <div class="look-grid">
+          ${MERIDIAN.looks.map(look => `
+            <a class="look-card" href="${routeHref('meridian/' + look.id)}" data-route="meridian/${look.id}">
+              ${lookPhotoHTML(look)}
+              <span class="look-name">${look.title}</span>
+              <span class="look-pieces">${look.pieces}</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="credits">
+        <div>
+          <h2 class="label">Models</h2>
+          <ul>${MERIDIAN.models.map(m => `<li>${m}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h2 class="label">Music</h2>
+          <ul>${MERIDIAN.songs.map(m => `<li>${m}</li>`).join('')}</ul>
+        </div>
+      </section>
+    `;
+    wireMoodboard();
+    wireLookPhotos();
+  }
+
+  function viewLook(id){
+    const index = MERIDIAN.looks.findIndex(l => l.id === id);
+    const look = MERIDIAN.looks[index];
+    const prev = MERIDIAN.looks[index - 1];
+    const next = MERIDIAN.looks[index + 1];
+    const pagerLink = (l, label) => `<a href="${routeHref('meridian/' + l.id)}" data-route="meridian/${l.id}">${label}</a>`;
+
+    center.className = 'feed scroll-col';
+    center.innerHTML = `
+      <a class="look-back" href="${routeHref('meridian')}" data-route="meridian">&larr; meridian</a>
+
+      <div class="look-hero">
+        <figure class="look-figure">
+          ${lookPhotoHTML(look)}
+          <figcaption>Model: ${MERIDIAN.models[index]}</figcaption>
+        </figure>
+        <div>
+          <h2 class="look-title">${look.title}</h2>
+          <p class="look-date">Meridian, Fall 2026</p>
+          ${look.garments.map((g, i) => `
+          <div class="look-garment">
+            <h3><span class="num">0${i + 1}</span> / ${g.name}</h3>
+            <ul>${g.details.map(d => `<li>${d}</li>`).join('')}</ul>
+          </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="look-patterns">
+        <h2 class="label">Pattern Development</h2>
+        ${look.garments.map((g, i) => `
+          <div class="about-section">
+            <div class="sec-label"><span class="num">0${i + 1}</span> / ${g.name}</div>
+            <div>
+              <div class="stat-list">
+                ${g.pattern.map(([label, value]) => `<div class="stat"><span class="stat-label">${label}</span><span class="stat-value">${value}</span></div>`).join('')}
+              </div>
+              <p>${g.process}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      ${look.gallery.length ? `
+      <div class="look-gallery">
+        ${look.gallery.map(file => `<img src="${assetUrl('assets/' + file)}" alt="Meridian ${look.title} detail" loading="lazy">`).join('')}
+      </div>` : ''}
+
+      <div class="look-pager">
+        ${prev ? pagerLink(prev, `&larr; ${prev.title}`) : '<span></span>'}
+        ${next ? pagerLink(next, `${next.title} &rarr;`) : '<span></span>'}
+      </div>
+    `;
+    wireLookPhotos();
+  }
+
+  const RESUME_PDF = 'assets/Collin Stockmoe Resume.pdf';
+
+  function viewResume(){
+    const entry = (org, date, sub, items) => `
+      <div class="entry">
+        <span class="org">${org}</span>
+        <span class="sub">${[sub, date].filter(Boolean).join(' — ')}</span>
+        ${items.length ? `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}
+      </div>`;
+    center.className = 'feed scroll-col';
+    center.innerHTML = `
+      <div class="resume-head">
+        <p class="page-label">Resume</p>
+        <a class="timeline-open" href="${assetUrl(RESUME_PDF)}" target="_blank" rel="noopener">download pdf &darr;</a>
+      </div>
+
+      <div class="resume-block">
+        <h2 class="label">Profile</h2>
+        <p class="resume-profile">Fashion &amp; Textile Management senior with experience across product development, design, merchandising, and retail, grounded in a lifelong study of fashion history. Work spans patternmaking and construction, made-to-measure menswear, store operations, and live events.</p>
+      </div>
+
+      <div class="resume-block">
+        <h2 class="label">Education</h2>
+        ${entry('North Carolina State University — Wilson College of Textiles', 'Expected May 2027', 'B.S. Fashion &amp; Textile Management, concentration in Product Development &amp; Management', [
+          'Senior collection: designed, patterned, and built six ready-to-wear looks, then led the runway show from styling and casting to fittings and model prep',
+          'Technical design: tech packs, measurement specs, construction callouts, and BOMs; graded a Big &amp; Tall run, XL to 5XL',
+          'Patternmaking: flat pattern, draping, and Gerber AccuMark, refined through fit sessions on live models and in CLO 3D',
+          'Textile science: fibers, woven and knit structures, and fabric performance, weight, and drape',
+          'Merchandising &amp; marketing: brand strategy, market research, and sourcing'
+        ])}
+      </div>
+
+      <div class="resume-block">
+        <h2 class="label">Experience</h2>
+        ${entry('Assistant Store Manager &amp; Retail Sales Associate — Tecovas', 'Jun 2023 to Sep 2026', 'Raleigh, NC &amp; Dallas, TX', [
+          'Led floor operations as manager on duty: openings, closings, and staff deployment',
+          'Ran operations: weekly shipments, cycle counts, audits, damages, and supply ordering',
+          'Analyzed KPIs and trained the team on product storytelling to drive conversion',
+          'Go-to resource on boot construction and fit; supported floor sets and a store launch'
+        ])}
+        ${entry('Special Events Manager — The Sanctuary Music &amp; Events', 'Nov 2022 to Aug 2023', 'McKinney, TX', [
+          'Ran weddings, fundraisers, and formal events, managing timelines, vendors, and staff',
+          'Solved problems in real time under tight schedules while keeping guest experience seamless'
+        ])}
+        ${entry('Retail Sales Associate — Brooks Brothers', 'Oct 2021 to Nov 2022', 'Allen, TX', [
+          'Measured clients for made-to-measure orders, guiding fabric, fit, and construction',
+          'Styled business and formalwear rooted in classic menswear fit and proportion'
+        ])}
+      </div>
+
+      <div class="resume-block">
+        <h2 class="label">Skills</h2>
+        <div class="stat-list resume-skills">
+          <div class="stat"><span class="stat-label">technical design</span><span class="stat-value">tech packs, specs, callouts, BOMs, grading, markers</span></div>
+          <div class="stat"><span class="stat-label">pattern &amp; fit</span><span class="stat-value">flat patternmaking, draping, fit sessions, fit correction, tailoring</span></div>
+          <div class="stat"><span class="stat-label">runway &amp; events</span><span class="stat-value">styling, casting, model fittings, event coordination</span></div>
+          <div class="stat"><span class="stat-label">software</span><span class="stat-value">Gerber AccuMark, CLO 3D, Adobe Illustrator, Adobe Photoshop</span></div>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h2 class="label">Awards</h2>
+        ${entry('Best in Show, Ready-to-Wear', '2026', 'NC State Threads senior runway competition, Meridian collection', [])}
+      </div>
+    `;
+  }
+
+  function viewAbout(){
+    center.className = 'feed scroll-col';
+    center.innerHTML = `
+      <p class="page-label">About</p>
+
+      <img class="about-mobile-photo" src="${assetUrl('assets/headshot.png')}" alt="Portrait of Collin Stockmoe">
+
+      <div class="about-top">
+        <p class="about-blurb">senior at north carolina state university studying fashion &amp; textile management, concentrating in product development &amp; management. focused on garment construction, pattern development, and technical design.</p>
+        <div class="stat-list">
+          <div class="stat"><span class="stat-label">hometown</span><span class="stat-value">dallas, texas</span></div>
+          <div class="stat"><span class="stat-label">school</span><span class="stat-value">nc state university</span></div>
+          <div class="stat"><span class="stat-label">focus</span><span class="stat-value">fashion product development</span></div>
+          <div class="stat"><span class="stat-label">graduation</span><span class="stat-value">may 2027</span></div>
+        </div>
+      </div>
+
+      <div class="about-sections">
+
+        <div class="about-section">
+          <div class="sec-label"><span class="num">01</span> / ORIGINS &amp; PHILOSOPHY</div>
+          <p>My relationship with fashion began through a respect for vintage and secondhand clothing, partly due to accessibility but also the understanding of garments that age and last years, if not decades, of wear. Design processes that have lasted the test of time, representing a moment stuck in time that has reinvented itself through different people and forms of wear. I spent much of my early experience in fashion reverse engineering vintage garments and putting them back together, understanding every stitch and the intention behind the design that survived such wear. My first sewing machine was an '80s Husqvarna Viking, the manual unintelligible to me with its Norwegian typography, but preconditioned through decades of use from my great-grandmother down generations to me. My love for fashion, therefore, has come vividly through those that came before me and has forged my viewpoint on how I approach design and production as a whole.</p>
+        </div>
+
+        <div class="about-section">
+          <div class="sec-label"><span class="num">02</span> / APPROACH &amp; TECHNICAL FOCUS</div>
+          <p>My design orbit revolves around process before novelty. Driven by the subversion of the 1980s and 1990s anti-fashion movement, I operate at the intersection of intentional design and artisanal precision, focusing on raw construction, material integrity, and purpose over trend. Currently studying Fashion &amp; Textile Management at NC State University, my work centers on product development, pattern development, and technical design. Self-taught in digital design software alongside formal technical training, I view digital tools as essential bridges between initial concept and physical production. Coupled with my academic background in textiles, I approach design from the fiber up, combining technical science with commercial reality.</p>
+        </div>
+
+        <div class="about-section">
+          <div class="sec-label"><span class="num">03</span> / EXPERIENCE &amp; INDUSTRY</div>
+          <p>My technical training is backed by hands-on industry experience at heritage retailers like Brooks Brothers and Tecovas. Working directly with traditional menswear tailoring and Western leatherwork reinforced that clothing is at its best when it serves a purpose, shifting my focus toward functional design where utility, construction, and long-term wearability drive the aesthetic.</p>
+        </div>
+
+        <div class="about-section">
+          <div class="sec-label"><span class="num">04</span> / CURRENTLY</div>
+          <p>Now in my final semester at NC State and graduating in May 2027, I recently completed Meridian, my six-look senior studio collection and the capstone of my time in the program. Taking it from concept and patternmaking through fittings and the runway show brought together everything I have built across construction, technical design, and textiles. Moving forward, I am looking to bring that range to New York City in product development, design, technical design, and merchandising roles, where I can continue working from the fiber up.</p>
+        </div>
+
+      </div>
+    `;
+  }
+
+  function viewContact(){
+    center.className = 'feed scroll-col';
+    center.innerHTML = `
+      <p class="page-label">Contact</p>
+
+      <form class="contact-form" id="contactForm">
+        <label>name
+          <input type="text" name="name" required>
+        </label>
+        <label>email
+          <input type="email" name="email" required>
+        </label>
+        <label>subject
+          <input type="text" name="subject" required>
+        </label>
+        <label>message
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+        <button type="submit" class="form-submit">send message</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+
+      <p class="contact-page-label">or reach me directly</p>
+      <div class="contact-page">
+        <a href="mailto:collinstockmoe@gmail.com">collinstockmoe@gmail.com</a>
+        <a href="https://www.instagram.com/collinstockmoe/" target="_blank" rel="noopener">instagram</a>
+        <a href="https://www.linkedin.com/in/collin-stockmoe-900470246/" target="_blank" rel="noopener">linkedin</a>
+      </div>
+    `;
+
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const subject = encodeURIComponent(data.get('subject'));
+      const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`);
+      location.href = `mailto:collinstockmoe@gmail.com?subject=${subject}&body=${body}`;
+      status.textContent = 'opening your email app to send. if nothing opens, email me directly below.';
+    });
+  }
+
+  const INNER_ROUTES = {
+    'meridian': viewMeridian,
+    'projects': viewProjects,
+    'resume': viewResume,
+    'about': viewAbout,
+    'contact': viewContact
+  };
+
+  const PAGE_TITLES = {
+    '': 'collin stockmoe',
+    'meridian': 'collin stockmoe - meridian',
+    'projects': 'collin stockmoe - projects',
+    'about': 'collin stockmoe - about',
+    'resume': 'collin stockmoe - resume',
+    'contact': 'collin stockmoe - contact'
+  };
+
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const scrollMemory = {};
+  let shownPath = location.pathname;
+
+  function route(event){
+    const goingBack = event && event.type === 'popstate';
+    scrollMemory[shownPath] = [center.scrollTop, window.scrollY];
+    shownPath = location.pathname;
+    const current = currentRouteFromPath();
+    const isProjectDetail = current.startsWith('projects/');
+    const isLook = current.startsWith('meridian/');
+
+    if(isProjectDetail){
+      const proj = PROJECTS.find(p => p.id === current.slice('projects/'.length));
+      document.title = proj
+        ? `collin stockmoe - ${proj.title.replace(/&amp;/g, '&').toLowerCase()}`
+        : PAGE_TITLES['projects'];
+    } else if(isLook){
+      const look = MERIDIAN.looks.find(l => l.id === current.slice('meridian/'.length));
+      document.title = `collin stockmoe - meridian, ${look.title.toLowerCase()}`;
+    } else {
+      document.title = PAGE_TITLES[current] || PAGE_TITLES[''];
+    }
+
+    document.body.classList.remove('menu-open');
+    document.body.classList.toggle('is-home', !current);
+    document.body.dataset.page = current.split('/')[0] || 'home';
+    renderLeft(current);
+
+    if(!current){
+      viewHome();
+    } else {
+      if(isProjectDetail){
+        viewProjectDetail(current.slice('projects/'.length));
+      } else if(isLook){
+        viewLook(current.slice('meridian/'.length));
+      } else {
+        INNER_ROUTES[current]();
+      }
+      renderRight();
+    }
+    const [columnTop, pageTop] = (goingBack && scrollMemory[shownPath]) || [0, 0];
+    requestAnimationFrame(() => {
+      document.body.style.display = 'none';
+      void document.body.offsetHeight;
+      document.body.style.display = '';
+      center.scrollTop = columnTop;
+      window.scrollTo(0, pageTop);
+      updateTimeline();
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[data-route]');
+    if(!link) return;
+    e.preventDefault();
+    const href = routeHref(link.getAttribute('data-route'));
+    if(location.pathname !== href){
+      history.pushState(null, '', href);
+    }
+    route();
+  });
+
+  window.addEventListener('popstate', route);
+  route();
+</script>
+
+</body>
+</html>
